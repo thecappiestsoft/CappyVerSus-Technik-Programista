@@ -1,5 +1,7 @@
 # KapiVerSus Technik Programista
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiVerSus Technik Programista na CappySoft.pl](https://cappysoft.pl/2026/12/22/kapiversus-technik-programista/)
+
 **Kapibary w goglach grają o gorące źródło, a po drodze powtarzają materiał z INF.03 i INF.04.** Pojedynki, król wzgórza, drużyny, wspólna walka z Wielkim Bugiem, turniej klasowy i spokojny trening. Jeden komputer, kilka osób przy jednym ekranie albo cała klasa z telefonami. Bez konta, instalowania i śledzenia, po polsku i angielsku.
 
 Nieoficjalna pomoc naukowa, niezwiązana z CKE ani OKE. Pytania nie pochodzą z arkuszy.
