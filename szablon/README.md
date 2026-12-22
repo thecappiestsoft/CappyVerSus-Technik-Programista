@@ -1,6 +1,10 @@
-# VerSus: pusta gra do wypełnienia
+# KapiVerSus
 
-Kompletny silnik KapiVerSus bez pytań: wszystkie tryby, pokoje z telefonami (KapiRoom), kapibary, kapiboty, turniej, sezon klasy, postępy i edytor pytań. Nową grę robi się przez dodanie materiału.
+**Pusta gra quizowa z kapibarami, bez pytań.** Dodajesz własne w zakładce „Pytania” albo robisz z niej nową grę. Ma wszystkie tryby, pokoje z telefonami (KapiRoom), kapibary, kapiboty, turniej, sezon klasy, postępy i edytor pytań.
+
+**Otwórz:** https://app.cappysoft.pl/KapiVerSus/ albo `index.html` z dysku.
+
+Przykład gotowej gry: [KapiVerSus Technik Programista](https://github.com/thecappiestsoft/KapiVerSus-Technik-Programista).
 
 ## Nowa gra krok po kroku
 
@@ -45,7 +49,7 @@ Gra działa od kilku pytań, ale powtarza je. Rozsądny początek to 40 pytań i
 
 ## Poprawki silnika
 
-Silnik powstaje w KapiVerSus. Żeby przenieść nowsze poprawki do gotowej gry, uruchom w folderze KapiVerSus:
+Silnik i jego testy są w projekcie KapiVerSus-Technik-Programista. Żeby przenieść nowsze poprawki do innej gry, uruchom w jego folderze:
 
 ```powershell
 node tools/szablon.js ../KapiVerSus-Chemia --silnik

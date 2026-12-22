@@ -1,10 +1,12 @@
-# KapiVerSus – Technik programista
+# KapiVerSus Technik Programista
 
 **Kapibary w goglach grają o gorące źródło, a po drodze powtarzają materiał z INF.03 i INF.04.** Pojedynki, król wzgórza, drużyny, wspólna walka z Wielkim Bugiem, turniej klasowy i spokojny trening. Jeden komputer, kilka osób przy jednym ekranie albo cała klasa z telefonami. Bez konta, instalowania i śledzenia, po polsku i angielsku.
 
 Nieoficjalna pomoc naukowa, niezwiązana z CKE ani OKE. Pytania nie pochodzą z arkuszy.
 
-**Uruchomienie:** otwórz `index.html` albo jednoplikową wersję `dist/KapiVerSus.html`. Internet jest potrzebny tylko do pokoju z telefonami.
+**Zagraj:** https://app.cappysoft.pl/KapiVerSus-Technik-Programista/
+
+**Uruchomienie z dysku:** otwórz `index.html` albo jednoplikową wersję `dist/KapiVerSus-Technik-Programista.html`. Internet jest potrzebny tylko do pokoju z telefonami.
 
 ## Tryby (47)
 
@@ -89,7 +91,7 @@ Gospodarz ma klucz w pamięci przeglądarki. Kto obsługuje ten komputer, może 
 
 Czysty HTML, CSS i JavaScript, bez zależności. `js/engine.js` to automat stanów bez dostępu do ekranu i zegara, `js/modes.js` to rejestr trybów: nowy wariant to jeden wpis. Nazwa, adres, egzaminy i działy są w `js/gra.js`.
 
-**Inne gry VerSus:** `node tools/szablon.js ../NowaGra` tworzy pustą grę z tego samego silnika, bez pytań. Z dopiskiem `--silnik` przenosi późniejsze poprawki do gotowej gry i nie rusza jej treści.
+**Inne gry VerSus:** pusta gra bez pytań to osobny projekt, [KapiVerSus](https://github.com/thecappiestsoft/KapiVerSus). `node tools/szablon.js ../NowaGra` tworzy pustą grę z tego samego silnika, bez pytań. Z dopiskiem `--silnik` przenosi późniejsze poprawki do gotowej gry i nie rusza jej treści.
 
 | Polecenie | Co robi |
 | --- | --- |
@@ -101,6 +103,6 @@ Czysty HTML, CSS i JavaScript, bez zależności. `js/engine.js` to automat stan�
 | `node tools/szablon.js` | pusta gra VerSus albo aktualizacja jej silnika |
 | `node tools/bundle.js` | tworzy `dist/` |
 
-Pokoje obsługuje kopia KapiRoom (`js/kapi-room.js`, aplikacja `kapiversus`). Telefony wchodzą na `…/KapiVerSus/gracz/`, więc do gry z telefonami strona musi być opublikowana.
+Pokoje obsługuje kopia KapiRoom (`js/kapi-room.js`, aplikacja `kapiversus-technik`). Telefony wchodzą na `…/KapiVerSus-Technik-Programista/gracz/`, więc do gry z telefonami strona musi być opublikowana.
 
 Licencja MIT. © 2026 [CappySoft.pl](https://cappysoft.pl)
