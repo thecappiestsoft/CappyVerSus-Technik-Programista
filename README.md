@@ -103,6 +103,6 @@ Czysty HTML, CSS i JavaScript, bez zależności. `js/engine.js` to automat stan�
 | `node tools/szablon.js` | pusta gra VerSus albo aktualizacja jej silnika |
 | `node tools/bundle.js` | tworzy `dist/` |
 
-Pokoje obsługuje kopia KapiRoom (`js/kapi-room.js`, aplikacja `kapiversus-technik`). Telefony wchodzą na `…/KapiVerSus-Technik-Programista/gracz/`, więc do gry z telefonami strona musi być opublikowana.
+Pokoje obsługuje kopia KapiRoom (`js/kapi-room.js`, aplikacja `kapiversus-technik`). Telefony wchodzą na `…/KapiVerSus-Technik-Programista/gracz/`, więc do gry z telefonami strona musi być opublikowana. Na rzutniku jest adres [wspólnej strony dołączania](https://app.cappysoft.pl/KapiRoom/dolacz/), a kod QR prowadzi prosto do gry.
 
 Licencja MIT. © 2026 [CappySoft.pl](https://cappysoft.pl)

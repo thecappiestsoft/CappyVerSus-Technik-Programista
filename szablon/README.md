@@ -21,7 +21,7 @@ node tools/bundle.js
 ```
 
 6. **Opublikuj** cały folder pod adresem z pola `url`. Telefony wchodzą na `…/gracz/`.
-7. **Dopisz `id` do listy `APPS`** w `KapiRoom/dolacz/index.html`, żeby wspólna strona dołączania znała nową grę.
+7. **Dopisz `id` do listy `APPS`** w `KapiRoom/dolacz/index.html`, żeby wspólna strona dołączania znała nową grę. Do tego czasu ustaw w `js/gra.js` pole `join: ''`: na rzutniku będzie wtedy adres gry.
 
 Żeby zobaczyć grę z przykładami, uruchom `node tools/build.js --przyklad`. Zwykłe `node tools/build.js` wraca do własnych pytań.
 

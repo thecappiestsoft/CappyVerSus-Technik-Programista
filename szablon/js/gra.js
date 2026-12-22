@@ -16,6 +16,7 @@
     about: 'Bezpłatna gra quizowa z kapibarami i własnymi pytaniami: pojedynki, król wzgórza, drużyny, turnieje i gra na żywo z telefonów. Bez kont, działa offline.',
     lead: 'Kapibary w goglach, buzzer pod łapą i pytania na dowolny temat, które dodajesz w zakładce „Pytania”. Kto przejmie gorące źródło?|Capybaras in goggles, a buzzer under the paw and questions on any topic, added in the “Questions” tab. Who takes the hot spring?',
     url: 'https://app.cappysoft.pl/KapiVerSus/',   // ZMIEŃ w nowej grze: adres opublikowanej gry, z ukośnikiem na końcu
+    join: 'https://app.cappysoft.pl/KapiRoom/dolacz/',   // wspólna strona dołączania na rzutniku; w nowej grze wpisz '', dopóki jej id nie ma na liście w KapiRoom
     legal: '',                              // dopisek w stopce, np. 'Niezwiązana z CKE.|Not affiliated with CKE.'
     plOnly: true,                           // true = pytania mogą być tylko po polsku
     /* Zakresy, np. dwa egzaminy albo klasy. mix: waga działu w losowaniu. Jeden zakres: wybór znika z ekranu.
