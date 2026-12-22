@@ -1,0 +1,260 @@
+# Pytania autorskie KapiVerSus: INF.04, aplikacje desktopowe, mobilne i webowe, testy
+= desk
+@ WPF/kontrolki
+?D [1] Połącz kontrolkę WPF z zastosowaniem. ¦ Match the WPF control with its use.
+: `TextBox` => wpisanie tekstu ¦ typing text
+: `CheckBox` => niezależna opcja tak/nie ¦ an independent yes/no option
+: `ComboBox` => lista rozwijana ¦ a drop-down list
+: `Slider` => suwak ¦ a slider
+: `ProgressBar` => pasek postępu ¦ a progress bar
+> Do jednej opcji z kilku widocznych służy RadioButton. ¦ One option out of several visible ones uses RadioButton.
+@ WPF/uklad
+?D [2] Połącz panel WPF ze sposobem układania. ¦ Match the WPF panel with its layout.
+: `Grid` => wiersze i kolumny ¦ rows and columns
+: `StackPanel` => jeden pod drugim lub obok ¦ one after another
+: `DockPanel` => przy krawędziach okna ¦ along the window edges
+: `Canvas` => dokładne współrzędne ¦ exact coordinates
+: `WrapPanel` => w wierszu, z przenoszeniem ¦ in a row, wrapping
+> Canvas nie dopasowuje się do rozmiaru okna, więc rzadko pasuje do formularzy. ¦ Canvas does not adapt to the window size, so it rarely suits forms.
+?F [2] W WPF wiersze siatki Grid numeruje się od 1. ¦ In WPF, Grid rows are numbered from 1.
+> Pierwszy wiersz i pierwsza kolumna mają numer 0. ¦ The first row and column have number 0.
+?W [2] Przycisk ma być w **drugim** wierszu. Który wiersz kodu trzeba poprawić? ¦ The button should be in the **second** row. Which line needs fixing?
+~xaml
+<Grid>
+  <Grid.RowDefinitions>
+    <RowDefinition/> <RowDefinition/>
+  </Grid.RowDefinitions>
+  <Button Grid.Row="2" Content="OK"/>
+</Grid>
+~
++ 5 § Numeracja od zera, więc drugi wiersz to Grid.Row="1". ¦ Numbering starts at zero, so the second row is Grid.Row="1".
+@ WPF/zdarzenia
+?L [1] Uzupełnij zdarzenie przycisku: `<Button ___="Zapisz_Click" />`. ¦ Complete the button event: `<Button ___="Zapisz_Click" />`.
++= Click
+> Metoda Zapisz_Click dostaje parametry sender i e. ¦ The method Zapisz_Click receives the parameters sender and e.
+?P [1] Program okienkowy sterowany zdarzeniami czeka na działania użytkownika. ¦ An event-driven window program waits for user actions.
+> Pętla zdarzeń odbiera kliknięcia i klawisze, a potem wywołuje właściwe metody. ¦ The event loop receives clicks and keys, then calls the right methods.
+@ WPF/binding
+?D [3] Połącz tryb wiązania z kierunkiem. ¦ Match the binding mode with its direction.
+: `OneWay` => ze źródła do kontrolki ¦ from the source to the control
+: `TwoWay` => w obie strony ¦ both ways
+: `OneTime` => tylko raz, na początku ¦ only once, at the start
+: `OneWayToSource` => z kontrolki do źródła ¦ from the control to the source
+> TextBox.Text domyślnie działa w trybie TwoWay. ¦ TextBox.Text uses TwoWay by default.
+? [2] Co jest potrzebne, żeby pole tekstowe samo pokazywało zmiany w obiekcie C#? (kilka) ¦ What is needed for a text box to show changes in a C# object by itself? (several)
++ Wiązanie `{Binding …}` ¦ A `{Binding …}` § Łączy kontrolkę z właściwością. ¦ It connects the control with the property.
++ `INotifyPropertyChanged` w klasie ¦ `INotifyPropertyChanged` in the class § Powiadamia okno, że wartość się zmieniła. ¦ It tells the window the value has changed.
++ Ustawiony `DataContext` ¦ A set `DataContext` § Mówi, skąd brać dane. ¦ It says where the data comes from.
+- Osobny plik `App.config` ¦ A separate `App.config` file § Plik ustawień nie ma związku z wiązaniem. ¦ The settings file has nothing to do with binding.
+@ WPF/dialogi
+?P [1] Okno otwarte przez `ShowDialog()` blokuje okno, z którego je otwarto. ¦ A window opened with `ShowDialog()` blocks the window that opened it.
+> To okno modalne. Metoda Show() nie blokuje. ¦ This is a modal window. The Show() method does not block.
+@ CS/pliki
+?W [3] Aplikacja kończy się błędem, gdy pliku nie ma. Przed którym wierszem trzeba sprawdzić `File.Exists`? ¦ The application crashes when the file is missing. Before which line should `File.Exists` be checked?
+~cs
+string plik = "dane.txt";
+string tresc = File.ReadAllText(plik);
+txtNotatka.Text = tresc;
+~
++ 2 § ReadAllText zgłasza FileNotFoundException, gdy pliku nie ma. ¦ ReadAllText throws FileNotFoundException when the file is missing.
+@ WPF/interfejsy
+?K [2] Ułóż kroki tworzenia aplikacji okienkowej. ¦ Order the steps of creating a window application.
+1. szkic okna i lista funkcji ¦ a window sketch and a feature list
+2. ułożenie kontrolek ¦ placing the controls
+3. podpięcie zdarzeń ¦ attaching events
+4. sprawdzanie danych użytkownika ¦ validating user input
+5. testy z drugą osobą ¦ testing with another person
+> Szkic kosztuje minutę, a przebudowa gotowego okna godziny. ¦ A sketch costs a minute, rebuilding a finished window costs hours.
+= mob
+@ Android/sn-cykl
+?K [2] Ułóż metody cyklu życia aktywności od uruchomienia do zamknięcia. ¦ Order the activity lifecycle methods from start to close.
+1. `onCreate`
+2. `onStart`
+3. `onResume`
+4. `onPause`
+5. `onStop`
+6. `onDestroy`
+> Między onResume a onPause aktywność jest na pierwszym planie. ¦ Between onResume and onPause the activity is in the foreground.
+?F [2] Metoda `onCreate` wykonuje się przy każdym powrocie do widocznej aplikacji. ¦ The method `onCreate` runs every time you return to the application.
+> Po zwykłym powrocie działają onStart i onResume. onCreate działa przy tworzeniu aktywności. ¦ An ordinary return runs onStart and onResume. onCreate runs when the activity is created.
+@ Android/xml-podstawy
+?D [1] Połącz jednostkę z zastosowaniem w Androidzie. ¦ Match the unit with its use in Android.
+: `dp` => odstępy i rozmiary widoków ¦ spacing and view sizes
+: `sp` => rozmiar tekstu ¦ text size
+: `px` => rzeczywiste piksele ekranu ¦ actual screen pixels
+> sp rośnie także z ustawieniem wielkości czcionki w telefonie. ¦ sp also grows with the phone’s font size setting.
+?L [1] Uzupełnij wartość, przy której widok ma szerokość swojej treści: `android:layout_width="___"`. ¦ Fill in the value that makes a view as wide as its content: `android:layout_width="___"`.
++ wrap_content
+> match_parent zajmuje całą szerokość rodzica. ¦ match_parent takes the whole parent width.
+@ Android/st-arch
+?D [1] Połącz plik lub folder projektu Androida z zawartością. ¦ Match the Android project file or folder with its content.
+: `AndroidManifest.xml` => uprawnienia i lista ekranów ¦ permissions and the list of screens
+: `res/layout` => układy ekranów ¦ screen layouts
+: `res/values/strings.xml` => teksty aplikacji ¦ application texts
+: `build.gradle` => wersje bibliotek ¦ library versions
+> Obrazy trafiają do res/drawable. ¦ Images go to res/drawable.
+@ Android/kt-zmienne
+?W [1] Który wiersz Kotlina nie skompiluje się? ¦ Which Kotlin line does not compile?
+~kt
+var a = 1
+val b = 2
+a = 5
+b = 6
+println(a + b)
+~
++ 4 § val to stałe przypisanie, nie można go zmienić. ¦ val cannot be reassigned.
+?L [2] Operator Kotlina, który poda wartość zastępczą dla `null`: `val n = imie ___ "Gość"`. ¦ The Kotlin operator that gives a fallback for `null`: `val n = imie ___ "Gość"`.
++ ?:
+> To operator Elvisa. Prawa strona działa tylko wtedy, gdy lewa to null. ¦ This is the Elvis operator. The right side is used only when the left is null.
+@ Android/ne-watki
+?P [2] Pobieranie danych z sieci w głównym wątku może zawiesić interfejs aplikacji. ¦ Downloading data on the main thread can freeze the application’s interface.
+> Android zgłosi wtedy NetworkOnMainThreadException. Pomagają korutyny lub osobny wątek. ¦ Android throws NetworkOnMainThreadException. Coroutines or a separate thread help.
+@ Android/sn-prefs
+?D [2] Połącz dane z najlepszym miejscem zapisu w Androidzie. ¦ Match the data with the best place to store it in Android.
+: tryb ciemny włączony ¦ dark mode on => SharedPreferences / DataStore
+: tysiąc notatek z wyszukiwaniem ¦ a thousand searchable notes => SQLite / Room
+: zdjęcie profilowe ¦ a profile photo => plik w pamięci aplikacji ¦ a file in app storage
+> Duże obrazy w bazie spowalniają zapytania. ¦ Large images in a database slow queries down.
+? [2] Które uprawnienia Android daje dopiero po zgodzie w trakcie działania? (kilka) ¦ Which permissions does Android grant only after consent at runtime? (several)
++ Aparat ¦ Camera § To uprawnienie niebezpieczne, wymaga zgody. ¦ It is a dangerous permission and needs consent.
++ Dokładna lokalizacja ¦ Precise location § Położenie to dane wrażliwe. ¦ Location is sensitive data.
++ Kontakty ¦ Contacts § Zawierają dane innych osób. ¦ They contain other people’s data.
+- Internet ¦ Internet § Wystarczy wpis w manifeście. ¦ An entry in the manifest is enough.
+- Wibracje ¦ Vibration § Też wystarczy wpis w manifeście. ¦ An entry in the manifest is enough here too.
+@ Android/pu-wydanie
+?K [2] Ułóż kroki wydania aplikacji na Androida. ¦ Order the steps of releasing an Android application.
+1. zwiększenie numeru wersji ¦ increase the version number
+2. zbudowanie pakietu AAB ¦ build the AAB package
+3. podpisanie kluczem ¦ sign it with the key
+4. testy wewnętrzne w sklepie ¦ internal testing in the store
+5. publikacja ¦ publication
+> Sklep odrzuci pakiet z numerem wersji, który już był. ¦ The store rejects a package whose version code was already used.
+= web
+@ React/rest
+?D [1] Połącz metodę HTTP z działaniem w REST API. ¦ Match the HTTP method with its action in a REST API.
+: GET => odczyt ¦ read
+: POST => utworzenie ¦ create
+: PUT => zastąpienie ¦ replace
+: DELETE => usunięcie ¦ delete
+> PATCH zmienia tylko część zasobu. ¦ PATCH changes only part of a resource.
+?P [2] Metoda GET nie powinna zmieniać danych na serwerze. ¦ The GET method should not change data on the server.
+> Przeglądarka i roboty mogą powtórzyć GET w dowolnej chwili. ¦ Browsers and robots may repeat a GET at any time.
+?D [2] Połącz kod odpowiedzi API z sytuacją. ¦ Match the API status code with the situation.
+: 201 => zasób utworzono ¦ resource created
+: 400 => błędne dane w żądaniu ¦ bad data in the request
+: 401 => brak logowania ¦ not logged in
+: 403 => brak uprawnień ¦ not allowed
+> 401 znaczy „nie wiem, kim jesteś”, a 403 „wiem, ale nie wolno”. ¦ 401 means “I do not know who you are”, 403 “I do, but you may not”.
+@ React/usestate
+?L [1] Uzupełnij nazwę hooka, który tworzy stan. ¦ Fill in the hook that creates state.
+~jsx
+const [ile, setIle] = ___(0);
+~
++= useState | React.useState
+> Hook zwraca bieżącą wartość i funkcję do jej zmiany. ¦ The hook returns the current value and a function to change it.
+?W [2] Kliknięcie nie odświeża listy. Który wiersz to powoduje? ¦ Clicking does not refresh the list. Which line causes it?
+~jsx
+const [lista, setLista] = useState([]);
+function dodaj(x) {
+  lista.push(x);
+  setLista(lista);
+}
+~
++ 3 § push zmienia tę samą tablicę, więc React nie widzi różnicy. Potrzebna jest nowa: [...lista, x]. ¦ push changes the same array, so React sees no difference. Create a new one: [...lista, x].
+@ React/first
+?F [1] W JSX klasę CSS zapisuje się atrybutem `class`. ¦ In JSX a CSS class is written with the `class` attribute.
+> W Reakcie używa się className, bo class to słowo kluczowe JavaScriptu. ¦ React uses className, because class is a JavaScript keyword.
+@ React/await
+?L [2] Uzupełnij słowo, które poczeka na odpowiedź serwera. ¦ Fill in the word that waits for the server response.
+~js
+async function pobierz() {
+  const o = ___ fetch("/api/ksiazki");
+  return o.json();
+}
+~
++= await
+> await działa w funkcji async i w modułach. ¦ await works inside async functions and in modules.
+?K [3] W jakiej kolejności pojawią się napisy? ¦ In what order do the texts appear?
+~js
+console.log("A");
+setTimeout(() => console.log("B"), 0);
+Promise.resolve().then(() => console.log("C"));
+console.log("D");
+~
+1. A
+2. D
+3. C
+4. B
+> Najpierw zwykły kod, potem obietnice, na końcu liczniki czasu. ¦ Ordinary code first, then promises, then timers.
+%js => A D C B
+@ Django/stan
+? [2] Które zabezpieczenia trzeba zrobić po stronie **serwera**? (kilka) ¦ Which protections must be done on the **server** side? (several)
++ Sprawdzenie uprawnień użytkownika ¦ Checking user permissions § Kod w przeglądarce można zmienić. ¦ Browser code can be altered.
++ Sprawdzenie poprawności danych ¦ Validating data § Żądanie da się wysłać z pominięciem formularza. ¦ A request can be sent without the form.
++ Zapytania z parametrami ¦ Parameterised queries § Chronią bazę przed SQL injection. ¦ They protect the database from SQL injection.
+- Podświetlenie pustego pola ¦ Highlighting an empty field § To wygoda użytkownika w przeglądarce. ¦ That is a convenience in the browser.
+@ Django/ataki
+?D [2] Połącz atak z opisem. ¦ Match the attack with its description.
+: XSS => obcy skrypt działa na stronie ¦ a foreign script runs on the page
+: CSRF => obca strona wysyła żądanie w imieniu zalogowanej osoby ¦ another site sends a request as the logged-in person
+: SQL injection => dane zmieniają treść zapytania ¦ data changes the query itself
+> Na każdy z nich pomaga coś innego: kodowanie HTML, token i parametry. ¦ Each needs a different defence: HTML encoding, a token and parameters.
+@ Django/migracje
+?K [2] Ułóż kroki po dodaniu pola do modelu Django. ¦ Order the steps after adding a field to a Django model.
+1. zmiana klasy w `models.py` ¦ change the class in `models.py`
+2. `python manage.py makemigrations`
+3. `python manage.py migrate`
+> makemigrations zapisuje opis zmiany, a migrate wykonuje go w bazie. ¦ makemigrations records the change, migrate applies it to the database.
+@ React/npm
+?P [1] Folderu `node_modules` nie dodaje się do repozytorium Git. ¦ The `node_modules` folder is not added to the Git repository.
+> Odtworzy go npm install na podstawie package.json i package-lock.json. ¦ npm install restores it from package.json and package-lock.json.
+= test
+@ Testy-Jednostkowe/cs-aaa
+?K [1] Ułóż części testu według wzorca AAA. ¦ Order the parts of a test by the AAA pattern.
+1. Arrange: przygotowanie danych ¦ Arrange: prepare the data
+2. Act: wywołanie metody ¦ Act: call the method
+3. Assert: sprawdzenie wyniku ¦ Assert: check the result
+> Taki układ ułatwia czytanie testów. ¦ This layout makes tests easier to read.
+@ Testy-Jednostkowe/cs-bva
+? [2] Pole przyjmuje liczby od 1 do 100. Które wartości sprawdzają brzegi zakresu? (kilka) ¦ A field accepts numbers from 1 to 100. Which values test the boundaries? (several)
++ 0 § Pierwsza wartość poza zakresem. ¦ The first value outside the range.
++ 1 § Najmniejsza dozwolona. ¦ The smallest allowed.
++ 100 § Największa dozwolona. ¦ The largest allowed.
++ 101 § Pierwsza wartość za dużą granicą. ¦ The first value above the upper limit.
+- 50 § Środek zakresu sprawdza klasę równoważności, a nie brzeg. ¦ The middle tests an equivalence class, not a boundary.
+@ Testy-Jednostkowe/cs-projekt
+?D [1] Połącz rodzaj testu z opisem. ¦ Match the kind of test with its description.
+: jednostkowy ¦ unit => jedna metoda lub klasa ¦ one method or class
+: integracyjny ¦ integration => współpraca modułów ¦ modules working together
+: akceptacyjny ¦ acceptance => zgodność z oczekiwaniami klienta ¦ meeting the client’s expectations
+: wydajnościowy ¦ performance => szybkość przy dużym ruchu ¦ speed under heavy load
+> Testów jednostkowych jest zwykle najwięcej, bo są szybkie i tanie. ¦ Unit tests are usually the most numerous, because they are fast and cheap.
+?F [1] Testy, które przeszły, dowodzą, że program nie ma błędów. ¦ Tests that pass prove that a program has no bugs.
+> Testy pokazują obecność błędów, a nie ich brak. Sprawdzają tylko wybrane przypadki. ¦ Tests show that bugs exist, not that they do not. They cover only chosen cases.
+@ Python/unittest
+?W [2] Test zawsze przechodzi, nawet gdy `suma` jest zepsuta. Który wiersz jest winny? ¦ The test always passes, even when `suma` is broken. Which line is to blame?
+~py
+def test_suma():
+    wynik = suma(2, 3)
+    oczekiwane = 5
+    assert wynik == wynik
+~
++ 4 § Wartość porównuje się sama ze sobą. Powinno być wynik == oczekiwane. ¦ The value is compared with itself. It should be wynik == oczekiwane.
+?L [1] Słowo Pythona, które w teście sprawdza warunek: `___ suma(2, 3) == 5`. ¦ The Python word that checks a condition in a test: `___ suma(2, 3) == 5`.
++= assert
+> Gdy warunek jest fałszywy, powstaje AssertionError. ¦ When the condition is false, an AssertionError is raised.
+@ Testy-Jednostkowe/cs-zastepnik
+?P [2] Obiekt zastępczy (mock) pozwala testować kod bez prawdziwej bazy lub sieci. ¦ A mock object lets you test code without a real database or network.
+> Test jest wtedy szybki i zawsze daje ten sam wynik. ¦ The test is then fast and always gives the same result.
+@ Testy-Jednostkowe/cs-nazwy
+?K [2] Ułóż cykl TDD, czyli pisania testów przed kodem. ¦ Order the TDD cycle, where tests are written before code.
+1. test, który nie przechodzi ¦ a failing test
+2. najprostszy kod, który go zaliczy ¦ the simplest code that passes it
+3. porządkowanie kodu (refaktoryzacja) ¦ cleaning up the code (refactoring)
+> W skrócie: czerwony, zielony, refaktoryzacja. ¦ In short: red, green, refactor.
+@ React/postman
+? [1] Co powinno znaleźć się w dobrym zgłoszeniu błędu? (kilka) ¦ What should a good bug report contain? (several)
++ Kroki, które prowadzą do błędu ¦ Steps that lead to the bug § Bez nich trudno błąd powtórzyć. ¦ Without them the bug is hard to reproduce.
++ Oczekiwany i otrzymany wynik ¦ Expected and actual result § Pokazują, na czym polega problem. ¦ They show what the problem is.
++ Wersja programu i systemu ¦ Program and system version § Błąd może występować tylko w jednej wersji. ¦ The bug may exist in one version only.
+- Ocena osoby, która pisała kod ¦ An opinion about the code’s author § Zgłoszenie dotyczy programu, a nie osoby. ¦ The report is about the program, not a person.

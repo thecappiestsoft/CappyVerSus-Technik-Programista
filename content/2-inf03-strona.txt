@@ -1,0 +1,214 @@
+# Pytania autorskie KapiVerSus: INF.03, strona (HTML, CSS, grafika i publikacja)
+= html
+@ HTML/te1
+?P [1] Strona powinna mieć jeden główny nagłówek `<h1>`, a podtytuły zapisuje się przez `<h2>` i `<h3>`. ¦ A page should have one main `<h1>` heading, with subheadings in `<h2>` and `<h3>`.
+> Kolejne poziomy tworzą spis treści strony dla czytników ekranu i wyszukiwarek. ¦ The levels form an outline for screen readers and search engines.
+?F [1] Znacznik `<br>` trzeba zamknąć przez `</br>`. ¦ The `<br>` tag must be closed with `</br>`.
+> To element pusty, podobnie jak `<img>`, `<hr>` i `<input>`. ¦ It is a void element, like `<img>`, `<hr>` and `<input>`.
+? [1] Które elementy HTML są puste, czyli nie mają znacznika zamykającego? (kilka) ¦ Which HTML elements are void, with no closing tag? (several)
++ `<img>` § Obraz wskazuje atrybut src, bez treści w środku. ¦ The image is given by src, with no content inside.
++ `<input>` § Pole formularza nie ma treści między znacznikami. ¦ A form field has no content between tags.
++ `<hr>` § To pozioma linia bez treści. ¦ This is a horizontal rule with no content.
+- `<textarea>` § Tekst początkowy stoi między znacznikami, więc zamknięcie jest konieczne. ¦ The initial text sits between the tags, so closing is required.
+- `<select>` § W środku są elementy option. ¦ It contains option elements.
+@ HTML/se1
+? [2] Które znaczniki mają znaczenie semantyczne? (kilka) ¦ Which tags carry semantic meaning? (several)
++ `<main>` § Główna treść strony. ¦ The main content of the page.
++ `<article>` § Samodzielny fragment, na przykład wpis. ¦ A self-contained piece, such as a post.
++ `<footer>` § Stopka strony lub sekcji. ¦ The footer of a page or section.
+- `<div>` § Zwykły pojemnik bez znaczenia. ¦ A plain container without meaning.
+- `<span>` § Pojemnik w wierszu tekstu, też bez znaczenia. ¦ An inline container, also without meaning.
+?D [1] Połącz znacznik z jego rolą. ¦ Match the tag with its role.
+: `<nav>` => menu z odnośnikami ¦ a menu with links
+: `<header>` => nagłówek strony lub sekcji ¦ the header of a page or section
+: `<aside>` => treść poboczna ¦ side content
+: `<figure>` => ilustracja z podpisem ¦ an illustration with a caption
+> Podpis ilustracji zapisuje się w `<figcaption>`. ¦ The caption goes into `<figcaption>`.
+@ HTML/tb2
+?K [1] Ułóż znaczniki od zewnętrznego do wewnętrznego, żeby powstała komórka tabeli. ¦ Order the tags from the outermost to the innermost to form a table cell.
+1. `<table>`
+2. `<tbody>`
+3. `<tr>`
+4. `<td>`
+> Wiersz tr leży w tbody, a komórki td w wierszu. ¦ The tr row sits in tbody, and td cells sit in the row.
+?L [1] Atrybut, który łączy dwie sąsiednie kolumny w jedną komórkę: `<td ___="2">`. ¦ The attribute that merges two neighbouring columns into one cell: `<td ___="2">`.
++ colspan
+> colspan łączy kolumny, a rowspan wiersze. ¦ colspan merges columns, rowspan merges rows.
+@ HTML/fo1
+?L [1] Uzupełnij atrybut, który wiąże etykietę z polem o identyfikatorze `email`. ¦ Fill in the attribute that links the label to the field with id `email`.
+~html
+<label ___="email">Adres</label>
+<input id="email" type="email">
+~
++ for
+> Dzięki for kliknięcie etykiety ustawia kursor w polu. ¦ Thanks to for, clicking the label focuses the field.
+?W [2] W którym wierszu jest błąd, przez który da się zaznaczyć obie opcje naraz? ¦ Which line contains the mistake that lets both options be selected at once?
+~html
+<form>
+  <input type="radio" name="plec" value="k" id="k">
+  <label for="k">Kobieta</label>
+  <input type="radio" name="plec2" value="m" id="m">
+  <label for="m">Mężczyzna</label>
+</form>
+~
++ 4 § Pola radio tworzą jedną grupę tylko przy tej samej nazwie name. ¦ Radio fields form one group only when they share the same name.
+?D [1] Połącz typ pola `<input>` z zastosowaniem. ¦ Match the `<input>` type with its use.
+: checkbox => dowolna liczba zgód ¦ any number of consents
+: radio => jedna opcja z grupy ¦ one option from a group
+: range => suwak ¦ a slider
+: file => wysłanie załącznika ¦ sending an attachment
+> Przy wysyłaniu plików formularz potrzebuje też enctype="multipart/form-data". ¦ To send files the form also needs enctype="multipart/form-data".
+@ HTML/od1
+?W [1] W którym wierszu ścieżka odwołuje się do pliku w folderze **nadrzędnym**? ¦ In which line does the path point to a file in the **parent** folder?
+~html
+<a href="kontakt.html">Kontakt</a>
+<a href="oferta/cennik.html">Cennik</a>
+<a href="../index.html">Start</a>
+<a href="#gora">Do góry</a>
+~
++ 3 § Dwie kropki oznaczają folder o poziom wyżej. ¦ Two dots mean the folder one level up.
+@ HTML/ob1
+?P [2] Dla obrazu czysto dekoracyjnego można podać pusty atrybut `alt=""`. ¦ A purely decorative image may have an empty `alt=""` attribute.
+> Czytnik ekranu pominie wtedy obraz. Brak atrybutu alt może sprawić, że odczyta nazwę pliku. ¦ A screen reader then skips the image. With no alt attribute it may read out the file name.
+@ HTML/li1
+? [2] Spójrz na listę. Który kod ją tworzy? ¦ Look at the list. Which code creates it?
+^ lista
++ `<ol>` z atrybutem `start="3"` ¦ `<ol>` with `start="3"` § Lista numerowana zaczyna liczyć od 3. ¦ The ordered list starts counting at 3.
+- `<ul>` z atrybutem `start="3"` ¦ `<ul>` with `start="3"` § ul to lista punktowana, bez numerów. ¦ ul is a bulleted list without numbers.
+- `<ol>` z atrybutem `type="3"` ¦ `<ol>` with `type="3"` § type zmienia rodzaj numeracji: 1, a, A, i lub I. ¦ type changes the numbering style: 1, a, A, i or I.
+- `<dl>` z trzema elementami `<dt>` ¦ `<dl>` with three `<dt>` elements § dl to lista definicji. ¦ dl is a description list.
+= css
+@ CSS/ko1
+?K [2] Ułóż selektory od **najsłabszego** do **najsilniejszego**. ¦ Order the selectors from the **weakest** to the **strongest**.
+1. `p`
+2. `.uwaga`
+3. `p.uwaga`
+4. `#info`
+> Znacznik (0,0,1), klasa (0,1,0), znacznik z klasą (0,1,1), identyfikator (1,0,0). ¦ Tag (0,0,1), class (0,1,0), tag with class (0,1,1), id (1,0,0).
+?F [2] Dziesięć klas w jednym selektorze pokona jeden identyfikator. ¦ Ten classes in one selector beat a single id.
+> Specyficzność porównuje się po kolei: najpierw identyfikatory, dopiero potem klasy. ¦ Specificity is compared in order: ids first, classes only after that.
+@ CSS/se1
+?D [2] Połącz selektor z tym, co wybiera. ¦ Match the selector with what it selects.
+: `div p` => akapity na dowolnej głębokości w div ¦ paragraphs at any depth inside div
+: `div > p` => akapity będące dziećmi div ¦ paragraphs that are children of div
+: `h2 + p` => akapit zaraz po h2 ¦ the paragraph right after h2
+: `div, p` => wszystkie div i wszystkie p ¦ all div and all p elements
+> Spacja, znak większości, plus i przecinek mają różne znaczenie. ¦ A space, greater-than sign, plus and comma all mean different things.
+?L [1] Dopisz pseudoklasę, która działa po najechaniu myszą: `a:___ { color: red; }`. ¦ Add the pseudo-class that works when the mouse is over the link: `a:___ { color: red; }`.
++ hover | :hover
+> Dla obsługi klawiaturą warto dodać też :focus. ¦ For keyboard users it is worth adding :focus as well.
+@ CSS/pu1
+? [2] Przyjrzyj się modelowi pudełkowemu. Co oznacza obszar z literą X? ¦ Look at the box model. What does the area marked X stand for?
+^ pudelko
++ `padding` § Odstęp wewnętrzny leży między treścią a ramką. ¦ Padding lies between the content and the border.
+- `margin` § Margines jest na zewnątrz ramki. ¦ Margin is outside the border.
+- `border` § Ramka to linia dookoła obszaru X. ¦ The border is the line around area X.
+- `outline` § Obrys rysuje się poza ramką i nie zajmuje miejsca. ¦ The outline is drawn outside the border and takes no space.
+?K [1] Ułóż części modelu pudełkowego od środka na zewnątrz. ¦ Order the box model parts from the inside out.
+1. treść ¦ content
+2. `padding`
+3. `border`
+4. `margin`
+> Tło elementu sięga pod padding, a margines jest zawsze przezroczysty. ¦ The background extends under the padding, while the margin is always transparent.
+?L [2] Uzupełnij wartość, przy której szerokość 200px obejmuje też odstęp i ramkę. ¦ Fill in the value that makes the 200px width include padding and border.
+~css
+.karta {
+  box-sizing: ___;
+  width: 200px;
+  padding: 20px;
+}
+~
++ border-box
+> Domyślna wartość content-box liczy samą treść. ¦ The default content-box counts only the content.
+@ CSS/fx1
+? [2] Które deklaracje dotyczą pojemnika flex, a nie jego elementów? (kilka) ¦ Which declarations apply to a flex container rather than its items? (several)
++ `justify-content: center` § Ustawia elementy na osi głównej. ¦ Aligns items on the main axis.
++ `flex-wrap: wrap` § Pozwala przenosić elementy do nowego wiersza. ¦ Lets items wrap to a new line.
++ `align-items: center` § Ustawia elementy na osi poprzecznej. ¦ Aligns items on the cross axis.
+- `order: 2` § Zmienia kolejność pojedynczego elementu. ¦ Changes the position of a single item.
+- `flex-grow: 1` § Mówi, jak rośnie pojedynczy element. ¦ Says how a single item grows.
+? [2] Tak ułożyły się elementy we flexboksie. Którą wartość ma `justify-content`? ¦ This is how the flex items were laid out. What is the value of `justify-content`?
+^ flex
++ `space-between` § Skrajne elementy dotykają brzegów, a odstępy między nimi są równe. ¦ The outer items touch the edges and gaps between items are equal.
+- `space-around` § Przy brzegach zostałaby połowa odstępu. ¦ Half a gap would remain at the edges.
+- `center` § Elementy stałyby obok siebie na środku. ¦ The items would sit together in the middle.
+- `flex-end` § Elementy stałyby przy końcu osi. ¦ The items would sit at the end of the axis.
+@ CSS/rw1
+?L [2] Uzupełnij warunek, żeby style działały na ekranach o szerokości **co najmniej** 768px. ¦ Complete the condition so the styles apply to screens **at least** 768px wide.
+~css
+@media (___: 768px) {
+  .menu { display: flex; }
+}
+~
++ min-width
+> min-width włącza style od podanej szerokości wzwyż. ¦ min-width turns the styles on from that width upwards.
+?P [1] Jednostka `rem` zależy od rozmiaru pisma elementu `<html>`. ¦ The `rem` unit depends on the font size of the `<html>` element.
+> em odnosi się do rozmiaru pisma w elemencie, a rem zawsze do korzenia strony. ¦ em refers to the element’s font size, rem always to the root.
+@ CSS/uk2
+?D [2] Połącz wartość `position` z zachowaniem. ¦ Match the `position` value with its behaviour.
+: static => zwykły przepływ strony ¦ normal page flow
+: relative => przesunięcie względem własnego miejsca ¦ offset from its own place
+: fixed => stałe miejsce w oknie ¦ a fixed place in the window
+: sticky => przykleja się po przewinięciu ¦ sticks after scrolling
+> absolute ustawia element względem najbliższego przodka z position innym niż static. ¦ absolute places the element relative to the nearest ancestor whose position is not static.
+?W [2] Tekst ma być wyśrodkowany, a nie jest. Który wiersz zawiera nieistniejącą właściwość? ¦ The text should be centred but is not. Which line uses a property that does not exist?
+~css
+.tytul {
+  font-size: 24px;
+  font-align: center;
+  color: navy;
+}
+~
++ 3 § Do wyrównania tekstu służy text-align. ¦ Text is aligned with text-align.
+@ CSS/cs1
+?P [1] Kolory `#fff` i `rgb(255, 255, 255)` są takie same. ¦ The colours `#fff` and `rgb(255, 255, 255)` are the same.
+> Skrót #fff to #ffffff, a FF to 255. ¦ The shorthand #fff means #ffffff, and FF is 255.
+?F [1] Komentarz w pliku CSS zapisuje się po dwóch ukośnikach: `// komentarz`. ¦ A comment in a CSS file is written after two slashes: `// comment`.
+> W CSS działa tylko zapis `/* komentarz */`. ¦ CSS only supports `/* comment */`.
+@ CSS/gr1
+?L [2] Jednostka w siatce, która oznacza część wolnego miejsca: `grid-template-columns: 1___ 2___;`. ¦ The grid unit that means a share of free space: `grid-template-columns: 1___ 2___;`.
++ fr
+> fr to skrót od „fraction”, czyli część. ¦ fr is short for “fraction”.
+= www
+@ HTML/ob2
+?D [1] Połącz plik z najlepszym formatem. ¦ Match the image with the best format.
+: zdjęcie z wakacji ¦ a holiday photo => JPG
+: logo ostre w każdym rozmiarze ¦ a logo sharp at any size => SVG
+: krótka animacja ¦ a short animation => GIF
+: zrzut ekranu z drobnym tekstem ¦ a screenshot with small text => PNG
+> JPG rozmywa ostre krawędzie, a PNG zachowuje je bez strat. ¦ JPG blurs sharp edges, PNG keeps them losslessly.
+?F [1] Obraz wektorowy po powiększeniu traci ostrość. ¦ A vector image loses sharpness when enlarged.
+> Wektor opisuje kształty wzorami, więc rysuje się na nowo w każdym rozmiarze. Rozmywa się grafika rastrowa. ¦ A vector describes shapes by formulas, so it is redrawn at any size. Raster images blur.
+? [1] Które formaty obrazu obsługują przezroczystość? (kilka) ¦ Which image formats support transparency? (several)
++ PNG § Ma pełny kanał przezroczystości. ¦ It has a full alpha channel.
++ WebP § Obsługuje przezroczystość także przy kompresji stratnej. ¦ It supports transparency even with lossy compression.
++ GIF § Piksel może być całkiem przezroczysty albo wcale. ¦ A pixel is either fully transparent or not at all.
+- JPG § Nie ma kanału przezroczystości. ¦ It has no alpha channel.
+?P [1] Większa rozdzielczość obrazu na stronie zwykle wydłuża wczytywanie. ¦ A higher image resolution usually makes a page load longer.
+> Więcej pikseli to większy plik. Obraz warto zmniejszyć do rozmiaru wyświetlania. ¦ More pixels mean a larger file. Resize the image to its display size.
+@ HTML/ws2
+?K [2] Ułóż kroki uruchomienia nowej strony w internecie. ¦ Order the steps of putting a new website online.
+1. Wykupienie domeny i hostingu ¦ Buy a domain and hosting
+2. Skierowanie domeny na serwer (DNS) ¦ Point the domain at the server (DNS)
+3. Przesłanie plików, na przykład przez SFTP ¦ Upload the files, for example over SFTP
+4. Włączenie certyfikatu HTTPS ¦ Enable the HTTPS certificate
+5. Sprawdzenie strony z innego urządzenia ¦ Check the site from another device
+> Certyfikat wystawia się dla domeny, która już wskazuje na serwer. ¦ A certificate is usually issued once the domain points at the server.
+?D [2] Połącz rekord DNS z jego zadaniem. ¦ Match the DNS record with its job.
+: A => adres IPv4 ¦ IPv4 address
+: AAAA => adres IPv6 ¦ IPv6 address
+: MX => serwer poczty ¦ mail server
+: CNAME => inna nazwa domeny ¦ another domain name
+> Zmiana rekordu działa od razu tylko tam, gdzie stary nie jest jeszcze zapamiętany. ¦ A record change is immediate only where the old one is not cached.
+@ React/sanity
+? [2] Które działania zmniejszają ryzyko włamania na stronę z CMS? (kilka) ¦ Which actions lower the risk of a CMS site being hacked? (several)
++ Aktualizowanie systemu i wtyczek ¦ Updating the system and plugins § Aktualizacje usuwają znane luki. ¦ Updates remove known holes.
++ Usunięcie nieużywanych wtyczek ¦ Removing unused plugins § Mniej kodu to mniej miejsc do ataku. ¦ Less code means fewer places to attack.
++ Logowanie dwuskładnikowe administratora ¦ Two-factor login for the administrator § Samo wykradzione hasło nie wystarczy. ¦ A stolen password alone is not enough.
+- Konto administratora o nazwie `admin` dla całego zespołu ¦ One shared `admin` account for the whole team § Wspólne konto ułatwia zgadywanie i nie wiadomo, kto co zrobił. ¦ A shared account is easier to guess and hides who did what.
+@ CSS/ko1
+?P [1] W modelu RGB wartość 0, 0, 0 daje czerń. ¦ In the RGB model the value 0, 0, 0 gives black.
+> Zero światła w każdym kolorze to czerń, a 255, 255, 255 to biel. ¦ No light in any channel is black, while 255, 255, 255 is white.
+?L [1] Kolorowy druk opisuje model barw o skrócie ___. ¦ Colour print is described by the colour model called ___.
++ CMYK
+> Cyan, magenta, żółty i czarny (key). ¦ Cyan, magenta, yellow and key (black).

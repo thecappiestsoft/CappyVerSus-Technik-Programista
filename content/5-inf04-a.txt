@@ -1,0 +1,265 @@
+# Pytania autorskie KapiVerSus: INF.04, algorytmy, projektowanie, języki, obiektowość
+= algo
+@ Algorytmy/ra-zlozonosc
+?K [2] Ułóż złożoności od najszybszej do najwolniejszej dla dużych danych. ¦ Order the complexities from the fastest to the slowest for large inputs.
+1. O(1)
+2. O(log n)
+3. O(n)
+4. O(n log n)
+5. O(n²)
+> Dla miliona elementów log n to około 20, a n² to bilion. ¦ For a million items log n is about 20, while n² is a trillion.
+?D [2] Połącz algorytm z jego typową złożonością. ¦ Match the algorithm with its typical complexity.
+: wyszukiwanie binarne ¦ binary search => O(log n)
+: wyszukiwanie liniowe ¦ linear search => O(n)
+: sortowanie przez scalanie ¦ merge sort => O(n log n)
+: sortowanie bąbelkowe ¦ bubble sort => O(n²)
+> Wyszukiwanie binarne wymaga posortowanych danych. ¦ Binary search needs sorted data.
+@ Algorytmy/wy-stos
+?P [1] Stos działa według zasady LIFO: ostatni wchodzi, pierwszy wychodzi. ¦ A stack works on the LIFO rule: last in, first out.
+> Kolejka działa odwrotnie: FIFO, pierwszy wchodzi, pierwszy wychodzi. ¦ A queue is the opposite: FIFO, first in, first out.
+?K [2] Na stos włożono kolejno A, B, C. Ułóż kolejność zdejmowania. ¦ A, B, C were pushed onto a stack in that order. Order how they are popped.
+1. C
+2. B
+3. A
+> Zawsze zdejmuje się element z wierzchu. ¦ The top element is always removed.
+@ Algorytmy/sl-bloki
+? [2] Ile razy wykona się blok „n = n − 2”, gdy na początku n = 7? ¦ How many times does the block “n = n − 2” run when n starts at 7?
+^ schemat
++ 4 § n przyjmuje wartości 7, 5, 3, 1, a dla −1 warunek jest fałszywy. ¦ n takes the values 7, 5, 3, 1, and at −1 the condition is false.
+- 3 § Dla n = 1 warunek n > 0 jest jeszcze prawdziwy. ¦ For n = 1 the condition n > 0 is still true.
+- 7 § Za każdym razem ubywa 2, a nie 1. ¦ Each step subtracts 2, not 1.
+- Nieskończenie wiele ¦ Infinitely many § n maleje, więc w końcu warunek przestanie być prawdziwy. ¦ n decreases, so the condition finally fails.
+?D [1] Połącz kształt w schemacie blokowym ze znaczeniem. ¦ Match the flowchart shape with its meaning.
+: romb ¦ diamond => decyzja ¦ decision
+: prostokąt ¦ rectangle => działanie ¦ operation
+: równoległobok ¦ parallelogram => wejście lub wyjście ¦ input or output
+: owal ¦ oval => początek lub koniec ¦ start or end
+> Z rombu wychodzą dwie strzałki: tak i nie. ¦ Two arrows leave a diamond: yes and no.
+@ Algorytmy/so-proste
+?K [3] Sortowanie przez wybieranie (rosnąco) dla 4, 1, 3. Ułóż kolejne stany tablicy. ¦ Selection sort (ascending) for 4, 1, 3. Order the successive states of the array.
+1. 4, 1, 3
+2. 1, 4, 3
+3. 1, 3, 4
+> Najpierw najmniejsza liczba 1 zamienia się miejscem z 4, potem 3 z 4. ¦ First the smallest number 1 swaps with 4, then 3 with 4.
+@ Algorytmy/rp-idea
+?W [2] Ta funkcja nigdy nie kończy wywołań. Który wiersz to powoduje? ¦ This function never stops calling itself. Which line causes it?
+~py
+def silnia(n):
+    if n == 0:
+        return 1
+    return n * silnia(n)
+~
++ 4 § Argument musi maleć: silnia(n - 1). ¦ The argument must decrease: silnia(n - 1).
+?L [3] Co wypisze ten kod? ¦ What does this code print?
+~py
+def f(n):
+    return n if n < 2 else f(n - 1) + f(n - 2)
+print(f(7))  # ___
+~
++ 13
+> To ciąg Fibonacciego: 0, 1, 1, 2, 3, 5, 8, 13. ¦ This is the Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8, 13.
+%py => 13
+@ Algorytmy/sz-cezar
+?L [1] Szyfr Cezara z przesunięciem 1 zamienia słowo KAPI na ___. ¦ A Caesar cipher with shift 1 turns the word KAPI into ___.
++ LBQJ
+> Każda litera przechodzi na następną: K→L, A→B, P→Q, I→J. ¦ Each letter moves to the next: K→L, A→B, P→Q, I→J.
+?F [2] Funkcję skrótu, na przykład SHA-256, można odwrócić, jeśli zna się klucz. ¦ A hash function such as SHA-256 can be reversed if you know the key.
+> Skrót nie ma klucza i nie da się z niego odtworzyć danych. Odwracalne jest szyfrowanie. ¦ A hash has no key and the data cannot be recovered. Encryption is reversible.
+= proj
+@ https://git-scm.com/book/pl/v2|Pro Git|Pro Git
+?K [1] Ułóż polecenia Gita od zmiany pliku do wysłania na serwer. ¦ Order the Git commands from a changed file to sending it to the server.
+1. `git add plik.txt`
+2. `git commit -m "opis"`
+3. `git push`
+> add przygotowuje zmianę, commit zapisuje ją lokalnie, a push wysyła. ¦ add stages the change, commit saves it locally and push sends it.
+?D [2] Połącz polecenie Gita z działaniem. ¦ Match the Git command with its action.
+: `git status` => pokazuje zmienione pliki ¦ shows changed files
+: `git log` => pokazuje historię ¦ shows the history
+: `git switch -c nowa` => tworzy gałąź i na nią przechodzi ¦ creates a branch and moves to it
+: `git merge` => łączy gałęzie ¦ joins branches
+> Starszy zapis tworzenia gałęzi to git checkout -b. ¦ The older way to create a branch is git checkout -b.
+?F [1] Polecenie `git commit` wysyła zmiany na serwer. ¦ The `git commit` command sends changes to the server.
+> commit zapisuje zmiany tylko lokalnie. Wysyła je git push. ¦ commit saves changes only locally. git push sends them.
+@ CS/interfejsy
+?D [2] Połącz wzorzec projektowy z opisem. ¦ Match the design pattern with its description.
+: Singleton => jeden wspólny obiekt klasy ¦ a single shared object of a class
+: Obserwator ¦ Observer => powiadamia inne obiekty o zmianie ¦ notifies other objects of a change
+: Fabryka ¦ Factory => tworzy obiekty bez podawania klasy ¦ creates objects without naming the class
+: Adapter => dopasowuje niezgodny interfejs ¦ fits an incompatible interface
+> Wzorzec to sprawdzony pomysł na układ klas, a nie gotowy kod. ¦ A pattern is a proven idea for arranging classes, not ready code.
+? [2] Co oznacza ta strzałka na diagramie klas UML? ¦ What does this arrow mean in a UML class diagram?
+^ uml
++ `Pies` dziedziczy po `Zwierze` ¦ `Pies` inherits from `Zwierze` § Pusty trójkąt wskazuje klasę bazową. ¦ The hollow triangle points at the base class.
+- `Zwierze` dziedziczy po `Pies` ¦ `Zwierze` inherits from `Pies` § Grot wskazuje klasę bazową, a nie pochodną. ¦ The arrowhead points at the base class, not the derived one.
+- `Pies` składa się z obiektów `Zwierze` ¦ `Pies` is made of `Zwierze` objects § Kompozycję rysuje się wypełnionym rombem. ¦ Composition uses a filled diamond.
+- `Pies` wywołuje metody `Zwierze` ¦ `Pies` calls methods of `Zwierze` § Zależność to linia przerywana ze zwykłym grotem. ¦ A dependency is a dashed line with an open arrow.
+@ https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19940240083|Ustawa o prawie autorskim|Polish Copyright Act
+? [2] Na co pozwala licencja MIT? (kilka) ¦ What does the MIT licence allow? (several)
++ Użycie w programie komercyjnym ¦ Use in a commercial program § Licencja nie zabrania zarabiania. ¦ The licence does not forbid making money.
++ Zmienianie kodu ¦ Changing the code § Można modyfikować i rozpowszechniać. ¦ You may modify and distribute it.
+- Usunięcie informacji o autorze ¦ Removing the author notice § Treść licencji i autora trzeba zachować. ¦ The licence text and author must be kept.
+- Pozwanie autora za błędy w kodzie ¦ Suing the author for bugs § Licencja wyłącza gwarancję i odpowiedzialność. ¦ The licence excludes warranty and liability.
+?P [1] Autorskie prawa osobiste, na przykład prawo do podpisania utworu, nie wygasają. ¦ Moral rights in Polish law, such as the right to be named as the author, never expire.
+> Wygasają prawa majątkowe, zwykle 70 lat po śmierci twórcy. ¦ Economic rights expire, usually 70 years after the author’s death.
+@ https://scrumguides.org/|Przewodnik po Scrumie|The Scrum Guide
+?K [1] Ułóż etapy modelu kaskadowego. ¦ Order the stages of the waterfall model.
+1. analiza wymagań ¦ requirements analysis
+2. projekt ¦ design
+3. implementacja ¦ implementation
+4. testy ¦ testing
+5. wdrożenie i utrzymanie ¦ deployment and maintenance
+> Następny etap zaczyna się po zakończeniu poprzedniego. ¦ Each stage starts after the previous one ends.
+?D [2] Połącz rodzaj wymagania z przykładem. ¦ Match the kind of requirement with an example.
+: funkcjonalne ¦ functional => klient może anulować zamówienie ¦ a client can cancel an order
+: wydajnościowe ¦ performance => odpowiedź w mniej niż sekundę ¦ a response in under a second
+: bezpieczeństwa ¦ security => hasła są zapisane jako skróty ¦ passwords are stored as hashes
+> Wymagania wydajności i bezpieczeństwa należą do niefunkcjonalnych. ¦ Performance and security requirements are non-functional.
+= lang
+@ CS/typy
+?D [1] Połącz wartość z najlepszym typem C#. ¦ Match the value with the best C# type.
+: `true` => `bool`
+: `'A'` => `char`
+: `"Ala"` => `string`
+: `3.14` => `double`
+: `42` => `int`
+> Pojedynczy znak stoi w apostrofach, a napis w cudzysłowie. ¦ A single character uses apostrophes, a string uses quotation marks.
+@ CS/arytm
+?F [1] W C# wyrażenie `7 / 2` daje 3.5. ¦ In C# the expression `7 / 2` gives 3.5.
+> Dzielenie dwóch liczb całkowitych obcina ułamek, więc wynik to 3. ¦ Dividing two integers cuts the fraction, so the result is 3.
+?P [2] W Pythonie `7 // 2` daje 3, a `7 / 2` daje 3.5. ¦ In Python `7 // 2` gives 3 and `7 / 2` gives 3.5.
+> Podwójny ukośnik to dzielenie całkowite. ¦ The double slash is floor division.
+@ CS/logika
+?W [1] Program C# się nie kompiluje. Który wiersz zawiera błąd? ¦ This C# program does not compile. Which line has the mistake?
+~cs
+int wiek = 17;
+if (wiek = 18)
+{
+    Console.WriteLine("Pełnoletnia osoba");
+}
+~
++ 2 § Jeden znak = to przypisanie. Do porównania służy ==. ¦ A single = is assignment. Comparison uses ==.
+@ Python/listy
+?L [2] Co wypisze ten kod? ¦ What does this code print?
+~py
+t = [5, 1, 4]
+t.sort()
+print(t[0] + t[-1])  # ___
+~
++ 6
+> Po sortowaniu lista to [1, 4, 5], a indeks −1 to ostatni element. ¦ After sorting the list is [1, 4, 5], and index −1 is the last item.
+%py => 6
+?L [1] Funkcja Pythona, która podaje liczbę elementów listy: `___(t)`. ¦ The Python function that returns the number of list items: `___(t)`.
++= len
+> len działa też dla napisów i słowników. ¦ len also works for strings and dictionaries.
+@ Python/slice
+?D [3] Dla `s = "KAPIBARA"` połącz wycinek z wynikiem. ¦ For `s = "KAPIBARA"` match the slice with its result.
+: `s[:4]` => KAPI
+: `s[4:]` => BARA
+: `s[-2:]` => RA
+: `s[::2]` => KPBR
+> Koniec zakresu nie wchodzi do wyniku, a trzecia liczba to krok. ¦ The end is not included, and the third number is the step.
+%pyeval s = "KAPIBARA"
+@ CS/kolekcje
+?D [2] Połącz potrzebę z kolekcją C#. ¦ Match the need with a C# collection.
+: stała liczba elementów ¦ a fixed number of items => `int[]`
+: lista, która rośnie ¦ a list that grows => `List<int>`
+: wyszukiwanie po kluczu ¦ lookup by key => `Dictionary<string, int>`
+: wartości bez powtórzeń ¦ values without repeats => `HashSet<int>`
+> Kolejność działań też ma swoje kolekcje: Queue i Stack. ¦ Order of processing has its own collections: Queue and Stack.
+@ CS/for
+?L [2] Ile razy wykona się ciało pętli `for (int i = 10; i > 0; i -= 3)`? Wpisz liczbę: ___ ¦ How many times does the body of `for (int i = 10; i > 0; i -= 3)` run? Enter a number: ___
++ 4
+> Licznik ma wartości 10, 7, 4 i 1. ¦ The counter takes the values 10, 7, 4 and 1.
+@ CS/konwersje
+? [2] Które instrukcje C# mogą zgłosić wyjątek, gdy użytkownik wpisze „abc”? (kilka) ¦ Which C# statements may throw an exception when the user types “abc”? (several)
++ `int.Parse(tekst)` § Zgłosi FormatException. ¦ It throws FormatException.
++ `Convert.ToInt32(tekst)` § Też zgłosi FormatException. ¦ It also throws FormatException.
+- `int.TryParse(tekst, out int n)` § Zwróci false, bez wyjątku. ¦ It returns false, without an exception.
+- `tekst.Length` § Zwróci 3. ¦ It returns 3.
+@ CS/kompilacja
+?K [2] Ułóż drogę programu C++ od kodu do uruchomienia. ¦ Order the path of a C++ program from source to running.
+1. preprocesor wstawia pliki nagłówkowe ¦ the preprocessor inserts headers
+2. kompilator tworzy pliki obiektowe ¦ the compiler creates object files
+3. linker łączy je z bibliotekami ¦ the linker joins them with libraries
+4. system uruchamia plik wykonywalny ¦ the system runs the executable
+> Błąd „undefined reference” pochodzi od linkera, a nie od kompilatora. ¦ An “undefined reference” error comes from the linker, not the compiler.
+= obj
+@ CS/hermetyzacja
+?D [1] Połącz modyfikator C# z dostępem. ¦ Match the C# modifier with its access.
+: `public` => z każdego miejsca ¦ from anywhere
+: `private` => tylko z tej samej klasy ¦ only from the same class
+: `protected` => z klasy i klas pochodnych ¦ from the class and derived classes
+: `internal` => z tego samego projektu (zestawu) ¦ from the same project (assembly)
+> Składnik klasy bez modyfikatora jest w C# prywatny. ¦ A class member with no modifier is private in C#.
+?D [2] Połącz pojęcie obiektowe z opisem. ¦ Match the object-oriented term with its description.
+: hermetyzacja ¦ encapsulation => ukrycie danych za metodami ¦ hiding data behind methods
+: dziedziczenie ¦ inheritance => przejęcie składników klasy bazowej ¦ taking over members of a base class
+: polimorfizm ¦ polymorphism => jedno wywołanie, różne działanie ¦ one call, different behaviour
+: abstrakcja ¦ abstraction => pokazanie tylko istotnych cech ¦ showing only essential features
+> Te cztery pojęcia często nazywa się filarami programowania obiektowego. ¦ These four are often called the pillars of object-oriented programming.
+@ CS/konstruktory
+?W [2] Konstruktor nie działa, a kompilator zgłasza błąd. Który wiersz trzeba poprawić? ¦ The constructor does not work and the compiler reports an error. Which line needs fixing?
+~cs
+class Kot
+{
+    public string Imie;
+    public void Kot(string imie)
+    {
+        Imie = imie;
+    }
+}
+~
++ 4 § Konstruktor nie ma typu zwracanego, więc void trzeba usunąć. ¦ A constructor has no return type, so void must be removed.
+?K [2] Klasa `Pies` dziedziczy po `Zwierze`. Ułóż, co dzieje się przy `new Pies()`. ¦ Class `Pies` inherits from `Zwierze`. Order what happens on `new Pies()`.
+1. przydzielenie pamięci na obiekt ¦ memory is allocated for the object
+2. treść konstruktora `Zwierze` ¦ the body of the `Zwierze` constructor
+3. treść konstruktora `Pies` ¦ the body of the `Pies` constructor
+4. zwrócenie odwołania do obiektu ¦ a reference to the object is returned
+> Klasa pochodna może polegać na tym, że część bazowa jest już gotowa. ¦ The derived class can rely on the base part being ready.
+@ CS/polimorfizm
+?L [2] Uzupełnij słowo, które pozwoli przesłonić metodę w klasie pochodnej. ¦ Fill in the word that allows the method to be overridden in a derived class.
+~cs
+class Zwierze
+{
+    public ___ string Glos() => "...";
+}
+class Pies : Zwierze
+{
+    public override string Glos() => "Hau";
+}
+~
++= virtual
+> Metoda abstrakcyjna też działa, ale nie może mieć treści. ¦ An abstract method works too, but it cannot have a body.
+?F [2] Klasa w C# może dziedziczyć po dwóch klasach naraz. ¦ A class in C# can inherit from two classes at once.
+> Klasa bazowa może być jedna, ale interfejsów dowolnie wiele. ¦ There can be one base class but any number of interfaces.
+@ CS/statyczne
+?P [2] Metodę statyczną wywołuje się przez nazwę klasy, bez tworzenia obiektu. ¦ A static method is called through the class name, without creating an object.
+> Na przykład Math.Sqrt(16). ¦ For example Math.Sqrt(16).
+@ Python/klasy
+?L [2] Co wypisze ten kod? ¦ What does this code print?
+~py
+class Licznik:
+    def __init__(self):
+        self.n = 0
+    def dodaj(self):
+        self.n += 2
+        return self
+print(Licznik().dodaj().dodaj().n)  # ___
+~
++ 4
+> Metoda zwraca ten sam obiekt, więc wywołania można łączyć. ¦ The method returns the same object, so calls can be chained.
+%py => 4
+?L [1] Metoda Pythona, która działa jak konstruktor: `def ___(self):`. ¦ The Python method that acts as a constructor: `def ___(self):`.
++= __init__
+> Dwa podkreślenia stoją z obu stron słowa init. ¦ Two underscores stand on both sides of init.
+@ CS/trycatch
+?K [1] Ułóż bloki obsługi wyjątków w kolejności zapisu. ¦ Order the exception handling blocks as they are written.
+1. `try`
+2. `catch`
+3. `finally`
+> finally wykona się niezależnie od tego, czy wyjątek wystąpił. ¦ finally runs whether or not an exception occurred.
+? [2] Co może zawierać interfejs w C#? (kilka) ¦ What can an interface contain in C#? (several)
++ Nagłówki metod ¦ Method signatures § Klasa musi je zrealizować. ¦ The class must implement them.
++ Właściwości ¦ Properties § Na przykład string Nazwa { get; }. ¦ For example string Name { get; }.
+- Zwykłe pola obiektu ¦ Ordinary instance fields § Interfejs nie przechowuje stanu obiektu. ¦ An interface does not store object state.
+- Konstruktor obiektu ¦ An instance constructor § Nie da się utworzyć obiektu samego interfejsu. ¦ You cannot create an object of the interface itself.

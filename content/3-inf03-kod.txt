@@ -1,0 +1,208 @@
+# Pytania autorskie KapiVerSus: INF.03, JavaScript, PHP i narzędzia
+= js
+@ JavaScript/zm1
+?P [1] Zmiennej zadeklarowanej przez `const` nie można przypisać nowej wartości. ¦ A variable declared with `const` cannot be assigned a new value.
+> Można za to zmieniać zawartość tablicy lub obiektu, na który wskazuje. ¦ You can still change the contents of the array or object it points to.
+?F [2] Kod `const t = [1]; t.push(2);` zgłosi błąd, bo `t` jest stałą. ¦ The code `const t = [1]; t.push(2);` throws an error because `t` is constant.
+> const blokuje nowe przypisanie, a push zmienia tablicę w miejscu. ¦ const blocks reassignment, while push changes the array in place.
+@ JavaScript/op1
+?L [2] Co wypisze ten kod? ¦ What does this code print?
+~js
+console.log(7 % 4 + 2 ** 3); // ___
+~
++ 11
+> Reszta 7 % 4 to 3, a 2 ** 3 to 8. ¦ The remainder 7 % 4 is 3, and 2 ** 3 is 8.
+%js => 11
+?D [2] Połącz wyrażenie z wynikiem. ¦ Match the expression with its result.
+: `"2" + 2` => "22"
+: `"2" * 2` => 4
+: `2 + 2 + "2"` => "42"
+: `"2" - 2` => 0
+> Plus z napisem łączy teksty, a pozostałe działania zamieniają napis na liczbę. ¦ Plus with a string joins text, other operators convert the string to a number.
+%eval
+@ JavaScript/op2
+? [2] Które porównania zwrócą `true`? (kilka) ¦ Which comparisons return `true`? (several)
++ `1 == "1"` § Dwa znaki równości zamieniają typy. ¦ Double equals converts types.
++ `null == undefined` § To specjalny przypadek porównania ==. ¦ This is a special case of ==.
++ `"a" < "b"` § Napisy porównuje się według kodów znaków. ¦ Strings are compared by character codes.
+- `1 === "1"` § Trzy znaki równości sprawdzają też typ. ¦ Triple equals also checks the type.
+- `NaN == NaN` § NaN nie jest równe niczemu, nawet sobie. ¦ NaN equals nothing, not even itself.
+%eval
+@ JavaScript/pe1
+?L [1] Uzupełnij warunek, żeby pętla wypisała liczby od 1 do 5. ¦ Complete the operator so the loop prints the numbers from 1 to 5.
+~js
+for (let i = 1; i ___ 5; i++) {
+  console.log(i);
+}
+~
++ <=
+> Znak < zakończyłby pętlę na liczbie 4. ¦ The sign < would stop at 4.
+%js => 1 2 3 4 5
+?W [2] Pętla nigdy się nie kończy. W którym wierszu jest przyczyna? ¦ The loop never ends. Which line is the cause?
+~js
+let n = 10;
+while (n > 0) {
+  console.log(n);
+  n + 1;
+}
+~
++ 4 § To wyrażenie niczego nie zapisuje. Potrzebne jest na przykład n--. ¦ This expression stores nothing. Something like n-- is needed.
+@ JavaScript/ta1
+?D [1] Połącz metodę tablicy z działaniem. ¦ Match the array method with its action.
+: `push` => dodaje na końcu ¦ adds at the end
+: `pop` => usuwa z końca ¦ removes from the end
+: `unshift` => dodaje na początku ¦ adds at the beginning
+: `shift` => usuwa z początku ¦ removes from the beginning
+> pop i shift zwracają usunięty element. ¦ pop and shift return the removed element.
+@ JavaScript/ta2
+?L [2] Uzupełnij metodę, która zostawi tylko liczby parzyste. ¦ Fill in the method that keeps only even numbers.
+~js
+const t = [1, 2, 3, 4];
+const p = t.___(x => x % 2 === 0);
+console.log(p.join(" "));
+~
++= filter
+> filter tworzy nową tablicę z elementów, które spełniają warunek. ¦ filter creates a new array of the items that meet the condition.
+%js => 2 4
+? [3] Które metody **zmieniają** tablicę, na której są wywołane? (kilka) ¦ Which methods **change** the array they are called on? (several)
++ `sort` § Sortuje w miejscu i zwraca tę samą tablicę. ¦ It sorts in place and returns the same array.
++ `reverse` § Odwraca kolejność w miejscu. ¦ It reverses in place.
++ `splice` § Usuwa lub wstawia elementy w tablicy. ¦ It removes or inserts elements in the array.
+- `slice` § Zwraca kopię fragmentu. ¦ It returns a copy of a part.
+- `map` § Tworzy nową tablicę. ¦ It creates a new array.
+@ JavaScript/zd1
+?K [2] Ułóż wiersze, żeby kliknięcie przycisku zmieniło tekst. ¦ Order the lines so that clicking the button changes the text.
+1. `const b = document.querySelector("#ok");`
+2. `b.addEventListener("click", () => {`
+3. `b.textContent = "Gotowe";`
+4. `});`
+> Najpierw trzeba znaleźć element, a dopiero potem przypiąć do niego zdarzenie. ¦ Find the element first, then attach the event to it.
+?W [2] Funkcja `start` uruchamia się od razu, a nie po kliknięciu. Który wiersz to powoduje? ¦ The function `start` runs immediately instead of on click. Which line causes it?
+~js
+const b = document.querySelector("#start");
+function start() { alert("Start!"); }
+b.addEventListener("click", start());
+~
++ 3 § Nawiasy wywołują funkcję od razu. Trzeba przekazać samą nazwę start. ¦ The parentheses call the function immediately. Pass just the name start.
+@ JavaScript/dm1
+?P [1] Metoda `querySelector` zwraca **pierwszy** pasujący element albo `null`. ¦ The `querySelector` method returns the **first** matching element or `null`.
+> Wszystkie pasujące elementy zwraca querySelectorAll. ¦ All matching elements are returned by querySelectorAll.
+?F [2] Wstawienie tekstu użytkownika przez `innerHTML` jest tak samo bezpieczne jak przez `textContent`. ¦ Inserting user text with `innerHTML` is as safe as with `textContent`.
+> innerHTML zamieni znaczniki na elementy strony, więc grozi atakiem XSS. ¦ innerHTML turns tags into page elements, which risks XSS.
+@ JavaScript/fu1
+?L [2] Jakie słowo oddaje wynik funkcji? ¦ Which word gives back the function’s result?
+~js
+function pole(a, b) {
+  ___ a * b;
+}
+console.log(pole(3, 4));
+~
++= return
+> Bez return funkcja zwróci undefined. ¦ Without return the function returns undefined.
+%js => 12
+?L [3] Co wypisze ten kod? ¦ What does this code print?
+~js
+let x = 1;
+function f() { let x = 5; }
+f();
+console.log(x); // ___
+~
++ 1
+> Zmienna x w funkcji jest inna niż x na zewnątrz. ¦ The x inside the function is different from the outer x.
+%js => 1
+@ JavaScript/pe2
+?K [2] W jakiej kolejności pętla `for` wykonuje swoje części? ¦ In what order does a `for` loop run its parts?
+1. ustawienie licznika ¦ set the counter
+2. sprawdzenie warunku ¦ check the condition
+3. ciało pętli ¦ loop body
+4. zmiana licznika ¦ change the counter
+> Potem znowu warunek, ciało i zmiana licznika, aż warunek będzie fałszywy. ¦ Then the condition, body and counter change repeat until the condition is false.
+= php
+@ PHP/zm1
+?P [1] Każda zmienna w PHP zaczyna się od znaku `$`. ¦ Every variable in PHP starts with the `$` sign.
+> Po znaku $ może stać litera lub podkreślenie, ale nie cyfra. ¦ After $ comes a letter or underscore, never a digit.
+?F [1] Kod PHP widać w przeglądarce po wybraniu „Pokaż źródło strony”. ¦ PHP code is visible in the browser through “View page source”.
+> Serwer wykonuje PHP i wysyła tylko jego wynik, na przykład HTML. ¦ The server runs PHP and sends only its output, such as HTML.
+?D [2] Połącz superglobalną tablicę z zawartością. ¦ Match the superglobal array with its content.
+: `$_GET` => parametry z adresu ¦ parameters from the address
+: `$_POST` => dane z treści żądania POST ¦ data from the POST request body
+: `$_SESSION` => dane trzymane na serwerze między stronami ¦ data kept on the server between pages
+: `$_COOKIE` => ciasteczka z przeglądarki ¦ cookies from the browser
+> Wszystko, co przychodzi od użytkownika, trzeba sprawdzić. ¦ Everything that comes from the user must be checked.
+@ PHP/ta2
+?L [1] Uzupełnij pętlę, która przejdzie po wszystkich elementach tablicy. ¦ Complete the loop that goes through all array elements.
+~php
+$t = ["Ala", "Olek"];
+___ ($t as $imie) {
+  echo $imie;
+}
+~
++ foreach
+> foreach nie wymaga licznika ani znajomości długości tablicy. ¦ foreach needs no counter and no array length.
+?D [2] Połącz funkcję PHP z działaniem. ¦ Match the PHP function with its action.
+: `count` => liczba elementów tablicy ¦ number of array elements
+: `strlen` => długość napisu w bajtach ¦ string length in bytes
+: `explode` => podział napisu na tablicę ¦ splitting a string into an array
+: `implode` => złączenie tablicy w napis ¦ joining an array into a string
+> Liczbę znaków z polskimi literami podaje mb_strlen. ¦ mb_strlen gives the number of characters with Polish letters.
+@ PHP/my1
+?K [2] Ułóż kroki pobrania danych z bazy w PHP. ¦ Order the steps of reading data from a database in PHP.
+1. `mysqli_connect(…)`
+2. `mysqli_query(…)`
+3. `mysqli_fetch_assoc(…)`
+4. `mysqli_close(…)`
+> Bez połączenia nie ma do kogo wysłać zapytania, a bez wyniku nie ma czego odczytać. ¦ Without a connection there is nowhere to send the query, and without a result nothing to read.
+?W [3] Który wiersz naraża stronę na SQL injection? ¦ Which line exposes the page to SQL injection?
+~php
+$db = mysqli_connect("localhost", "app", "haslo", "sklep");
+$id = $_GET["id"];
+$w = mysqli_query($db, "SELECT * FROM towary WHERE id = $id");
+$r = mysqli_fetch_assoc($w);
+echo htmlspecialchars($r["nazwa"]);
+~
++ 3 § Dane z adresu trafiają wprost do zapytania. Potrzebne jest zapytanie przygotowane. ¦ Data from the address goes straight into the query. A prepared statement is needed.
+? [2] Które działania chronią hasła użytkowników? (kilka) ¦ Which actions protect users’ passwords? (several)
++ `password_hash()` przy zapisie ¦ `password_hash()` when saving § Zapisuje skrót z solą, a nie samo hasło. ¦ It stores a salted hash, not the password.
++ `password_verify()` przy logowaniu ¦ `password_verify()` at login § Porównuje hasło ze skrótem. ¦ It compares the password with the hash.
++ Połączenie HTTPS ¦ An HTTPS connection § Hasło nie idzie przez sieć otwartym tekstem. ¦ The password does not travel in plain text.
+- `md5()` przy zapisie ¦ `md5()` when saving § MD5 liczy się tak szybko, że skrót łatwo złamać. ¦ MD5 is so fast that the hash is easy to crack.
+@ PHP/se1
+?W [2] Pojawia się ostrzeżenie „headers already sent”. Który wiersz je powoduje? ¦ A “headers already sent” warning appears. Which line causes it?
+~php
+<h1>Panel</h1>
+<?php
+session_start();
+echo $_SESSION["login"];
+?>
+~
++ 1 § Tekst przed session_start() wysyła nagłówki odpowiedzi za wcześnie. ¦ Output before session_start() sends the response headers too early.
+?F [1] Dane zapisane w `$_SESSION` są przechowywane w całości w ciasteczku. ¦ Data stored in `$_SESSION` is kept entirely in a cookie.
+> W ciasteczku jest tylko identyfikator sesji, a dane leżą na serwerze. ¦ The cookie holds only the session id; the data stays on the server.
+@ PHP/op2
+?L [2] Operator, który daje wartość domyślną, gdy klucza nie ma: `$s = $_GET["s"] ___ 1;`. ¦ The operator that gives a default when the key is missing: `$s = $_GET["s"] ___ 1;`.
++ ??
+> `??` zwraca prawą stronę, gdy lewa nie istnieje albo jest null. ¦ `??` returns the right side when the left is missing or null.
+?P [2] W PHP kropka łączy napisy, a plus dodaje liczby. ¦ In PHP a dot joins strings and a plus adds numbers.
+> `"2" . "3"` to napis 23, a `"2" + "3"` to liczba 5. ¦ `"2" . "3"` is the string 23, `"2" + "3"` is the number 5.
+= srod
+@ JavaScript/ak1
+?D [1] Połącz rodzaj błędu z przykładem. ¦ Match the kind of error with an example.
+: składniowy ¦ syntax => brak nawiasu zamykającego ¦ a missing closing bracket
+: wykonania ¦ runtime => odczyt pola z wartości null ¦ reading a field of null
+: logiczny ¦ logic => suma zamiast średniej ¦ a sum instead of an average
+> Błąd logiczny nie daje komunikatu, dlatego pomagają testy. ¦ A logic error gives no message, which is why tests help.
+?D [2] Połącz kod odpowiedzi HTTP ze znaczeniem. ¦ Match the HTTP status code with its meaning.
+: 200 => wszystko w porządku ¦ everything is fine
+: 301 => adres zmieniony na stałe ¦ permanently moved
+: 404 => nie znaleziono ¦ not found
+: 500 => błąd po stronie serwera ¦ server-side error
+> Pierwsza cyfra mówi o rodzaju: 2 sukces, 3 przekierowanie, 4 błąd żądania, 5 błąd serwera. ¦ The first digit gives the kind: 2 success, 3 redirect, 4 request error, 5 server error.
+?P [1] Plik PHP otwarty przez `file://` zamiast przez serwer nie wykona się. ¦ A PHP file opened through `file://` instead of a server will not run.
+> Przeglądarka nie rozumie PHP. Potrzebny jest na przykład Apache z XAMPP i adres http://localhost. ¦ The browser does not understand PHP. You need Apache from XAMPP, for example, and http://localhost.
+?K [1] Ułóż kroki szukania błędu w skrypcie. ¦ Order the steps of finding a bug in a script.
+1. Powtórzenie błędu ¦ Reproduce the bug
+2. Odczytanie komunikatu w konsoli ¦ Read the message in the console
+3. Zatrzymanie kodu przed tym miejscem ¦ Pause the code before that place
+4. Poprawka ¦ Fix it
+5. Ponowne sprawdzenie ¦ Check again
+> Poprawka bez powtórzenia błędu to zgadywanie. ¦ A fix without reproducing the bug is guessing.

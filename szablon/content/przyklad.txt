@@ -1,0 +1,43 @@
+# Wzory wszystkich rodzajów pytań. Ten plik nie trafia do gry, chyba że uruchomisz: node tools/build.js --przyklad
+# [1] łatwe, [2] średnie, [3] trudne. Znak ¦ oddziela wersję angielską, a § wyjaśnienie odpowiedzi.
+= dzial1
+@ https://pl.wikipedia.org/wiki/Kapibara_wielka|Wikipedia: Kapibara wielka|Wikipedia: Capybara
+? [1] Do jakiego rzędu należy kapibara? ¦ Which order does the capybara belong to?
++ Gryzonie ¦ Rodents § To największy żyjący gryzoń. ¦ It is the largest living rodent.
+- Drapieżne ¦ Carnivores § Kapibara je głównie trawy. ¦ Capybaras mostly eat grass.
+- Torbacze ¦ Marsupials § Torbacze to na przykład kangury. ¦ Kangaroos are marsupials.
+- Naczelne ¦ Primates § Naczelne to na przykład małpy. ¦ Monkeys are primates.
+?P [1] Kapibara potrafi pływać i nurkować. ¦ A capybara can swim and dive.
+> Pomagają jej częściowe błony między palcami. ¦ Partly webbed feet help it.
+?F [1] Kapibary żyją dziko w Europie. ¦ Capybaras live wild in Europe.
+> Dziko żyją w Ameryce Południowej. ¦ They are native to South America.
+= dzial2
+? [2] Które liczby są parzyste? (kilka) ¦ Which numbers are even? (several)
++ 4 § 4 = 2 · 2
++ 10 § 10 = 2 · 5
+- 7 § Reszta z dzielenia przez 2 to 1. ¦ The remainder when divided by 2 is 1.
+- 9 § Reszta z dzielenia przez 2 to 1. ¦ The remainder when divided by 2 is 1.
+?L [1] Tydzień ma ___ dni. ¦ A week has ___ days.
++ 7 | siedem | seven
+> Od poniedziałku do niedzieli. ¦ From Monday to Sunday.
+?D [2] Połącz państwo ze stolicą. ¦ Match the country with its capital.
+: Polska ¦ Poland => Warszawa ¦ Warsaw
+: Francja ¦ France => Paryż ¦ Paris
+: Włochy ¦ Italy => Rzym ¦ Rome
+> To stolice tych państw. ¦ These are the capitals.
+= dzial3
+?K [1] Ułóż pory dnia od najwcześniejszej. ¦ Order the parts of the day from the earliest.
+1. poranek ¦ morning
+2. południe ¦ noon
+3. wieczór ¦ evening
+> Tak wędruje słońce. ¦ This follows the sun.
+?W [2] Który wiersz listy zakupów nie pasuje do sałatki owocowej? ¦ Which shopping list line does not fit a fruit salad?
+~
+mandarynki
+banany
+cebula
+~
++ 3
+> Cebula jest warzywem. ¦ An onion is a vegetable.
+?P [1] Mandarynka jest cytrusem. ¦ A mandarin is a citrus fruit.
+> Tak jak pomarańcza i cytryna. ¦ Just like an orange or a lemon.

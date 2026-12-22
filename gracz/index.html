@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="night" data-app="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KapiVerSus – dołącz do gry</title>
+  <meta name="description" content="Dołącz telefonem do gry na żywo w KapiVerSus. © 2026 CappySoft.pl">
+  <meta name="theme-color" content="#0e1738">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Do treści / Skip to content</a>
+  <header class="top" id="top"></header>
+  <p id="net" class="netbar" role="status" hidden></p>
+  <main id="main" tabindex="-1"><noscript>KapiVerSus potrzebuje JavaScriptu. / KapiVerSus needs JavaScript.</noscript></main>
+  <footer id="foot" class="foot"></footer>
+  <dialog id="dlg" class="dlg"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="live" class="sr" role="status" aria-live="polite"></div>
+  <script src="../js/quiz/sections.js"></script>
+  <script src="../js/gra.js"></script>
+  <script src="../js/qtext.js"></script>
+  <script src="../js/questions.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="../js/modes.js"></script>
+  <script src="../js/kapi.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/figures.js"></script>
+  <script src="../js/qview.js"></script>
+  <script src="../js/stage.js"></script>
+  <script src="../js/season.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/kapi-room.js"></script>
+  <script src="../js/phone.js"></script>
+  <script>KV.phone.start();</script>
+</body>
+</html>

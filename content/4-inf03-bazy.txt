@@ -1,0 +1,172 @@
+# Pytania autorskie KapiVerSus: INF.03, bazy danych. Zapytania sprawdza tools/check-code.js na SQLite z tabelą ksiazki
+= dbp
+@ Bazy-Danych/klucze
+?P [1] Klucz podstawowy nie może się powtarzać ani mieć wartości NULL. ¦ A primary key cannot repeat or be NULL.
+> Ma jednoznacznie wskazywać jeden wiersz. ¦ It must identify exactly one row.
+?F [2] Klucz obcy musi mieć unikalne wartości w swojej tabeli. ¦ A foreign key must have unique values in its table.
+> W związku jeden do wielu wiele wierszy wskazuje ten sam rekord, na przykład wiele zamówień jednego klienta. ¦ In a one-to-many relationship many rows point at the same record, such as many orders of one client.
+@ Bazy-Danych/typ1
+?D [1] Połącz dane z najlepszym typem kolumny. ¦ Match the data with the best column type.
+: cena ¦ price => `DECIMAL(8,2)`
+: data urodzenia ¦ date of birth => `DATE`
+: liczba sztuk ¦ quantity => `INT`
+: długi opis ¦ long description => `TEXT`
+> DECIMAL przechowuje grosze dokładnie, a FLOAT tylko w przybliżeniu. ¦ DECIMAL stores cents exactly, FLOAT only approximately.
+@ Bazy-Danych/er1
+? [2] Co oznacza to połączenie w notacji kruczej stopki? ¦ What does this crow’s foot link mean?
+^ er
++ Jeden klient ma wiele zamówień ¦ One client has many orders § Stopka stoi przy zamówieniach, więc to strona „wiele”. ¦ The foot is at the orders, so that is the “many” side.
+- Jedno zamówienie ma wielu klientów ¦ One order has many clients § Stopka musiałaby stać przy tabeli klientów. ¦ The foot would have to be at the client table.
+- Klient ma dokładnie jedno zamówienie ¦ A client has exactly one order § Wtedy po obu stronach byłyby kreski. ¦ Then both ends would have bars.
+- Wielu klientów ma wiele wspólnych zamówień ¦ Many clients share many orders § Stopki stałyby po obu stronach. ¦ There would be feet at both ends.
+?D [2] Połącz przykład z rodzajem związku. ¦ Match the example with the relationship type.
+: osoba i jej PESEL ¦ a person and their ID number => jeden do jednego ¦ one to one
+: klasa i jej uczniowie ¦ a class and its students => jeden do wielu ¦ one to many
+: aktorzy i filmy ¦ actors and films => wiele do wielu ¦ many to many
+> Związek wiele do wielu zapisuje się trzecią tabelą. ¦ A many-to-many relationship is stored with a third table.
+@ Bazy-Danych/nf0
+?K [2] Ułóż opisy kolejno dla postaci normalnych 1NF, 2NF i 3NF. ¦ Order the descriptions for normal forms 1NF, 2NF and 3NF.
+1. W komórce jest jedna, niepodzielna wartość ¦ Each cell holds one atomic value
+2. Kolumny zależą od całego klucza ¦ Columns depend on the whole key
+3. Kolumny nie zależą od siebie nawzajem przez inne kolumny ¦ Columns do not depend on the key through other columns
+> Każda następna postać wymaga spełnienia poprzedniej. ¦ Each form requires the previous one.
+? [2] Tabela ma powtarzające się nazwy miast przy każdym uczniu. Które problemy to grozi? (kilka) ¦ A table repeats city names for every student. Which problems does this risk? (several)
++ Różne zapisy tej samej nazwy ¦ Different spellings of the same name § Łatwo o „Łódź” i „Lodz” w jednej tabeli. ¦ “Łódź” and “Lodz” may both appear in one table.
++ Zmiana w wielu wierszach naraz ¦ A change needed in many rows § Poprawka nazwy musi objąć wszystkie wiersze. ¦ Correcting the name must cover every row.
+- Brak możliwości sortowania ¦ Sorting becomes impossible § Sortować można każdą kolumnę. ¦ Any column can be sorted.
+- Utrata klucza podstawowego ¦ Losing the primary key § Powtórzenia w innej kolumnie nie wpływają na klucz. ¦ Repeats in another column do not affect the key.
+@ Bazy-Danych/cechy
+?D [3] Połącz literę ACID z jej znaczeniem. ¦ Match the ACID letter with its meaning.
+: A => wszystko albo nic ¦ all or nothing
+: C => dane zgodne z regułami bazy ¦ data obeys the database rules
+: I => transakcje sobie nie przeszkadzają ¦ transactions do not disturb each other
+: D => zatwierdzone zmiany przetrwają awarię ¦ committed changes survive a failure
+> Atomicity, Consistency, Isolation, Durability. ¦ Atomicity, Consistency, Isolation, Durability.
+= sql
+@ Bazy-Danych/select1
+?K [2] Ułóż klauzule w kolejności zapisu w zapytaniu. ¦ Order the clauses as they are written in a query.
+1. SELECT
+2. FROM
+3. WHERE
+4. GROUP BY
+5. HAVING
+6. ORDER BY
+> LIMIT, jeśli jest, stoi na samym końcu. ¦ LIMIT, if present, comes last.
+?L [1] Słowo, które usuwa powtórzenia z wyniku: `SELECT ___ dzial FROM ksiazki;`. ¦ The word that removes duplicates from the result: `SELECT ___ dzial FROM ksiazki;`.
++ DISTINCT
+> DISTINCT działa na całe wiersze wyniku, a nie na jedną kolumnę. ¦ DISTINCT works on whole result rows, not on one column.
+@ Bazy-Danych/like
+?D [2] Połącz wzorzec LIKE z tekstem, który do niego pasuje. ¦ Match the LIKE pattern with the text that fits it.
+: `'K%'` => Kapibara
+: `'%a_'` => Dorian
+: `'____'` => Bóbr
+: `'%ow%ka'` => Soweczka
+> Znak % to dowolnie wiele znaków, a podkreślnik dokładnie jeden. ¦ The % sign stands for any number of characters, an underscore for exactly one.
+@ Bazy-Danych/null
+?F [1] Warunek `WHERE telefon = NULL` znajdzie wiersze bez telefonu. ¦ The condition `WHERE telefon = NULL` finds rows without a phone number.
+> Porównanie z NULL nigdy nie jest prawdą. Trzeba napisać IS NULL. ¦ Comparing with NULL is never true. Use IS NULL.
+?L [1] Uzupełnij warunek dla wierszy **bez** daty zwrotu: `WHERE data_do ___ NULL`. ¦ Complete the condition for rows **without** a return date: `WHERE data_do ___ NULL`.
++ IS
+> Do NULL nie używa się znaku równości. ¦ The equals sign is not used with NULL.
+@ Bazy-Danych/ark1
+?D [1] Połącz funkcję z wynikiem dla cen 10, 20 i 60. ¦ Match the function with its result for the prices 10, 20 and 60.
+: `AVG` => 30
+: `SUM` => 90
+: `COUNT` => 3
+: `MAX` => 60
+> Wszystkie te funkcje liczą jeden wynik z wielu wierszy. ¦ All of these compute one result from many rows.
+?F [2] Warunek na `COUNT(*)` zapisuje się w klauzuli WHERE. ¦ A condition on `COUNT(*)` goes in the WHERE clause.
+> WHERE działa przed grupowaniem. Do warunków na grupach służy HAVING. ¦ WHERE works before grouping. Conditions on groups go in HAVING.
+@ Bazy-Danych/g2
+?L [2] Uzupełnij zapytanie o działy, które mają więcej niż jedną książkę. ¦ Complete the query for sections with more than one book.
+~sql
+SELECT dzial, COUNT(*) FROM ksiazki
+GROUP BY dzial
+___ COUNT(*) > 1;
+~
++ HAVING
+> HAVING filtruje gotowe grupy. ¦ HAVING filters finished groups.
+%sql => WWW,3
+@ Bazy-Danych/j1
+?W [2] Zapytanie zwraca każdą książkę z **każdym** autorem. Który wiersz trzeba poprawić? ¦ The query returns every book with **every** author. Which line needs fixing?
+~sql
+SELECT k.tytul, a.nazwisko
+FROM ksiazki k
+JOIN autorzy a ON 1 = 1
+ORDER BY k.tytul;
+~
++ 3 § Warunek złączenia powinien porównywać klucze: k.autor_id = a.id. ¦ The join condition should compare the keys: k.autor_id = a.id.
+@ Bazy-Danych/j2
+?P [2] `LEFT JOIN` zachowuje wszystkie wiersze z tabeli po lewej stronie, nawet bez pary. ¦ `LEFT JOIN` keeps all rows from the left table, even without a match.
+> Brakujące kolumny prawej tabeli dostają wartość NULL. ¦ The missing right-table columns are filled with NULL.
+@ Bazy-Danych/upd1
+?W [2] To polecenie podniosło ceny **wszystkich** książek, a miało tylko działu WWW. Po którym wierszu brakuje warunku WHERE? ¦ This command raised the prices of **all** books instead of only the WWW section. After which line is the WHERE condition missing?
+~sql
+UPDATE ksiazki
+SET cena = cena * 1.1
+;
+~
++ 2 § Po SET trzeba dopisać WHERE dzial = 'WWW'. ¦ After SET add WHERE dzial = 'WWW'.
+? [2] Które polecenia mogą usunąć dane z tabeli? (kilka) ¦ Which commands can remove data from a table? (several)
++ `DELETE` § Usuwa wiersze spełniające warunek albo wszystkie. ¦ Removes rows that meet the condition, or all of them.
++ `TRUNCATE` § Czyści całą tabelę. ¦ Empties the whole table.
++ `DROP TABLE` § Usuwa tabelę razem z danymi. ¦ Removes the table together with its data.
+- `REVOKE` § Odbiera uprawnienia, nie dotyka danych. ¦ Takes away privileges and does not touch data.
+- `SELECT` § Tylko czyta dane. ¦ Only reads data.
+@ Bazy-Danych/ins1
+?L [1] Uzupełnij polecenie dodania wiersza: `INSERT INTO autorzy (id, nazwisko) ___ (7, 'Lis');`. ¦ Complete the command that adds a row: `INSERT INTO autorzy (id, nazwisko) ___ (7, 'Lis');`.
++ VALUES
+> Liczba wartości musi zgadzać się z liczbą podanych kolumn. ¦ The number of values must match the number of listed columns.
+@ Bazy-Danych/order
+?K [1] Wynik `ORDER BY cena DESC`: ułóż ceny tak, jak pokaże je baza. ¦ The result of `ORDER BY cena DESC`: order the prices as the database shows them.
+1. 80
+2. 60
+3. 50
+4. 10
+> DESC to porządek malejący. ¦ DESC means descending order.
+@ Bazy-Danych/alt1
+?D [1] Połącz polecenie z grupą. ¦ Match the command with its group.
+: `CREATE` => DDL: struktura ¦ DDL: structure
+: `INSERT` => DML: dane ¦ DML: data
+: `GRANT` => DCL: uprawnienia ¦ DCL: privileges
+: `COMMIT` => TCL: transakcje ¦ TCL: transactions
+> Podział pomaga zapamiętać, co dane polecenie może zmienić. ¦ The grouping helps remember what a command can change.
+@ Bazy-Danych/sq1
+?L [3] Ile wierszy zwróci zapytanie dla cen 10, 40, 50, 60, 70 i 80? Wpisz liczbę: ___ ¦ How many rows does the query return for prices 10, 40, 50, 60, 70 and 80? Enter a number: ___
+~sql
+SELECT cena FROM ksiazki
+WHERE cena > (SELECT AVG(cena) FROM ksiazki);
+~
++ 3
+> Średnia to około 51,67, więc zostają 60, 70 i 80. ¦ The average is about 51.67, so 60, 70 and 80 remain.
+%sql => 60 70 80
+= dba
+@ Bazy-Danych/u2
+?L [2] Uzupełnij polecenie nadania prawa odczytu. ¦ Complete the command that grants read access.
+~sql
+___ SELECT ON sklep.* TO 'ola'@'localhost';
+~
++ GRANT
+> Prawo odbiera REVOKE … FROM. ¦ The privilege is taken away with REVOKE … FROM.
+?P [1] Konto aplikacji w bazie powinno mieć tylko te prawa, których naprawdę potrzebuje. ¦ An application’s database account should have only the privileges it really needs.
+> To zasada najmniejszych uprawnień. Ogranicza szkody po włamaniu. ¦ This is the principle of least privilege. It limits damage after a break-in.
+@ Bazy-Danych/dump
+?K [2] Ułóż kroki bezpiecznej zmiany struktury działającej bazy. ¦ Order the steps of safely changing the structure of a live database.
+1. Kopia zapasowa ¦ Backup
+2. Próba na bazie testowej ¦ Try it on a test database
+3. Zmiana na prawdziwej bazie ¦ Change the real database
+4. Sprawdzenie aplikacji ¦ Check the application
+> Kopia zrobiona po zmianie nie pomoże cofnąć błędu. ¦ A backup made after the change will not help undo a mistake.
+?F [1] Kopia zapasowa na tym samym dysku co baza wystarcza po awarii dysku. ¦ A backup on the same disk as the database is enough after a disk failure.
+> Awaria dysku zabierze bazę i kopię. Jedna kopia powinna leżeć w innym miejscu. ¦ The failure would take both. One copy should be kept somewhere else.
+?D [2] Połącz polecenie z zadaniem. ¦ Match the command with its task.
+: `mysqldump` => zapis kopii do pliku ¦ saving a backup to a file
+: `USE` => wybór bazy ¦ choosing a database
+: `DESCRIBE` => opis kolumn tabeli ¦ describing table columns
+: `ROLLBACK` => cofnięcie transakcji ¦ undoing a transaction
+> mysqldump uruchamia się w wierszu poleceń systemu, a pozostałe w kliencie bazy. ¦ mysqldump runs in the system shell, the others in the database client.
+? [1] Które elementy powinna mieć dobra strategia kopii zapasowych? (kilka) ¦ What should a good backup strategy include? (several)
++ Regularne, automatyczne kopie ¦ Regular, automatic backups § Ręczne kopie łatwo pominąć. ¦ Manual backups are easy to forget.
++ Próbne odtwarzanie ¦ Test restores § Tylko odtworzenie pokazuje, że kopia działa. ¦ Only a restore proves the backup works.
++ Kopia poza siedzibą firmy ¦ A copy off site § Chroni przed pożarem i kradzieżą. ¦ It protects against fire and theft.
+- Jedna kopia nadpisywana codziennie ¦ One copy overwritten daily § Błąd zauważony po dwóch dniach będzie już tylko w kopii. ¦ A mistake noticed after two days is already in the only copy.

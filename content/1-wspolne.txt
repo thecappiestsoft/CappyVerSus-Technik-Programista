@@ -1,0 +1,136 @@
+# Pytania autorskie KapiVerSus: wspólne dla INF.03 i INF.04
+= bhp
+@ https://www.pip.gov.pl/|Państwowa Inspekcja Pracy|National Labour Inspectorate
+?P [1] Za stan BHP w firmie odpowiada pracodawca, nawet gdy zatrudnia specjalistę BHP. ¦ The employer is responsible for workplace safety, even after hiring a safety specialist.
+> Zlecenie zadań służbie BHP nie zdejmuje odpowiedzialności z pracodawcy. ¦ Delegating tasks to a safety service does not remove the employer’s responsibility.
+?F [1] Płonący pod napięciem komputer najlepiej ugasić wodą. ¦ A burning computer that is still powered is best put out with water.
+> Woda przewodzi prąd. Do urządzeń elektrycznych nadaje się na przykład gaśnica śniegowa CO₂. ¦ Water conducts electricity. A CO₂ extinguisher is suitable for electrical devices.
+?F [1] Przy pracy z ekranem monitor powinien stać tak, żeby okno było dokładnie za nim. ¦ When working at a screen, the window should be directly behind the monitor.
+> Jasne okno za ekranem oślepia. Monitor ustawia się bokiem do okna. ¦ A bright window behind the screen causes glare. Place the monitor side-on to the window.
+? [1] Które działania zmniejszają obciążenie wzroku i ciała przy pracy z komputerem? (kilka) ¦ Which actions reduce eye and body strain at a computer? (several)
++ Górna krawędź ekranu nie wyżej niż oczy ¦ Top edge of the screen no higher than the eyes § Lekko opuszczony wzrok mniej męczy oczy i kark. ¦ Looking slightly down is easier on the eyes and neck.
++ Krótka przerwa po każdej godzinie ¦ A short break after every hour § Przepisy dają co najmniej 5 minut przerwy albo zmianę zajęcia. ¦ Regulations give at least 5 minutes of break or a change of task.
++ Regulowane krzesło z oparciem ¦ An adjustable chair with a backrest § Pozwala dopasować wysokość i podeprzeć plecy. ¦ It lets you set the height and support the back.
+- Praca w ciemnym pokoju przy jasnym ekranie ¦ Working in a dark room with a bright screen § Duży kontrast między ekranem a otoczeniem męczy wzrok. ¦ A strong contrast between the screen and the room strains the eyes.
+?K [1] Ułóż kroki pomocy osobie porażonej prądem. ¦ Put the steps of helping an electric shock victim in order.
+1. Odłączenie prądu ¦ Cut the power
+2. Sprawdzenie przytomności i oddechu ¦ Check consciousness and breathing
+3. Wezwanie pomocy: 112 lub 999 ¦ Call for help: 112 or 999
+4. Resuscytacja, jeśli brak oddechu ¦ CPR if there is no breathing
+> Najpierw własne bezpieczeństwo: dopóki płynie prąd, dotknięcie osoby grozi porażeniem. ¦ Your own safety first: touching the person while current flows may shock you too.
+?D [2] Połącz grupę pożaru z materiałem, który się pali. ¦ Match the fire class with the burning material.
+: A => ciała stałe, na przykład papier ¦ solids, for example paper
+: B => ciecze, na przykład benzyna ¦ liquids, for example petrol
+: C => gazy, na przykład propan ¦ gases, for example propane
+: D => metale, na przykład magnez ¦ metals, for example magnesium
+> Litery na gaśnicy mówią, do których grup pożarów się nadaje. ¦ Letters on an extinguisher show which fire classes it suits.
+= inf
+@ Python/systemy
+?P [1] W zapisie szesnastkowym cyfra F oznacza liczbę 15. ¦ In hexadecimal, the digit F stands for 15.
+> Po 9 idą kolejno A=10, B=11, C=12, D=13, E=14 i F=15. ¦ After 9 come A=10, B=11, C=12, D=13, E=14 and F=15.
+?F [2] Liczba dwójkowa zakończona cyfrą 1 może być parzysta. ¦ A binary number ending in 1 can be even.
+> Tylko ostatnia pozycja ma wagę nieparzystą (1), więc jedynka na końcu daje liczbę nieparzystą. ¦ Only the last position has an odd weight (1), so a final 1 makes the number odd.
+?L [1] Liczba dwójkowa 1010 to dziesiętnie ___. ¦ The binary number 1010 is ___ in decimal.
++ 10
+> 8 + 2 = 10. ¦ 8 + 2 = 10.
+?L [2] Liczba dziesiętna 255 zapisana szesnastkowo to ___. ¦ The decimal number 255 in hexadecimal is ___.
++ FF | 0xFF | #FF
+> 15·16 + 15 = 255, a 15 to F. ¦ 15·16 + 15 = 255, and 15 is F.
+?D [2] Połącz liczbę dziesiętną z jej zapisem dwójkowym. ¦ Match the decimal number with its binary form.
+: 5 => 101
+: 6 => 110
+: 9 => 1001
+: 12 => 1100
+> Wagi pozycji od prawej to 1, 2, 4 i 8. ¦ Position weights from the right are 1, 2, 4 and 8.
+?K [1] Ułóż jednostki od najmniejszej do największej. ¦ Order the units from the smallest to the largest.
+1. bit
+2. bajt ¦ byte
+3. kilobajt ¦ kilobyte
+4. megabajt ¦ megabyte
+5. gigabajt ¦ gigabyte
+> Bajt ma 8 bitów, a każda następna jednostka jest około tysiąca razy większa. ¦ A byte has 8 bits, and each next unit is about a thousand times larger.
+@ Django/http
+?F [1] Protokół HTTPS domyślnie używa portu 80. ¦ HTTPS uses port 80 by default.
+> Port 80 to HTTP. HTTPS używa portu 443. ¦ Port 80 is HTTP. HTTPS uses port 443.
+?P [2] Adres 192.168.1.20 należy do puli prywatnej. ¦ The address 192.168.1.20 belongs to a private range.
+> Prywatne pule to 10.0.0.0/8, 172.16.0.0/12 i 192.168.0.0/16. ¦ The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.
+?D [2] Połącz usługę z jej domyślnym portem. ¦ Match the service with its default port.
+: HTTP => 80
+: HTTPS => 443
+: SSH => 22
+: DNS => 53
+: MySQL / MariaDB => 3306
+> Serwer można ustawić na inny port, ale te numery są przyjęte jako domyślne. ¦ A server may use another port, but these numbers are the defaults.
+?D [1] Połącz protokół z jego zadaniem. ¦ Match the protocol with its job.
+: DNS => zamiana nazwy na adres IP ¦ turning a name into an IP address
+: DHCP => automatyczne nadanie adresu IP ¦ assigning an IP address automatically
+: SMTP => wysyłanie poczty ¦ sending e-mail
+: SFTP => bezpieczne przesyłanie plików ¦ transferring files securely
+> SMTP wysyła pocztę, a do jej odbierania służą IMAP i POP3. ¦ SMTP sends mail; IMAP and POP3 receive it.
+? [1] Które z tych elementów są pamięcią ulotną, czyli tracą dane bez zasilania? (kilka) ¦ Which of these are volatile memory, losing data without power? (several)
++ RAM § Pamięć operacyjna działa tylko z zasilaniem. ¦ Main memory works only when powered.
++ Cache procesora ¦ CPU cache § To szybka pamięć w procesorze, też zależna od zasilania. ¦ This is fast memory inside the CPU, also dependent on power.
++ Rejestry procesora ¦ CPU registers § Najszybsza i najmniejsza pamięć, znika po wyłączeniu. ¦ The fastest and smallest memory, lost at power-off.
+- Dysk SSD ¦ SSD drive § SSD przechowuje dane bez zasilania. ¦ An SSD keeps data without power.
+- Płyta DVD ¦ DVD disc § To trwały nośnik optyczny. ¦ It is a permanent optical medium.
+@ https://cert.pl/|CERT Polska|CERT Polska
+? [1] Które wiadomości mogą być próbą phishingu? (kilka) ¦ Which messages may be a phishing attempt? (several)
++ „Dopłać 1,99 zł do paczki” z linkiem w SMS-ie ¦ “Pay an extra 1.99 for your parcel” with a link in a text message § Mała kwota usypia czujność, a link prowadzi do fałszywej płatności. ¦ The small amount lowers your guard and the link leads to a fake payment page.
++ „Konto wygaśnie za godzinę, zaloguj się tutaj” ¦ “Your account expires in an hour, log in here” § Pośpiech i link do logowania to typowy zestaw oszusta. ¦ Urgency plus a login link is a typical trick.
+- Potwierdzenie zmiany hasła, o którą właśnie prosisz w aplikacji ¦ Confirmation of a password change you have just requested in the app § Wiadomość odpowiada na twoje własne działanie, choć adres i tak warto sprawdzić. ¦ It follows your own action, though the address is still worth checking.
+?P [1] Dwuskładnikowe uwierzytelnianie chroni konto także wtedy, gdy ktoś poznał hasło. ¦ Two-factor authentication protects an account even if someone has learned the password.
+> Samo hasło nie wystarczy, potrzebny jest drugi składnik, na przykład klucz lub kod z aplikacji. ¦ The password alone is not enough; a second factor such as a key or an app code is needed.
+?D [2] Połącz nazwę zagrożenia z opisem. ¦ Match the threat with its description.
+: ransomware => szyfruje pliki i żąda okupu ¦ encrypts files and demands a ransom
+: keylogger => zapisuje naciskane klawisze ¦ records keystrokes
+: trojan => udaje przydatny program ¦ pretends to be a useful program
+: robak ¦ worm => sam rozsyła się przez sieć ¦ spreads over the network by itself
+> Jeden szkodliwy program może łączyć kilka takich cech. ¦ One malicious program may combine several of these features.
+?K [2] Ułóż warstwy modelu TCP/IP od najniższej do najwyższej. ¦ Order the TCP/IP model layers from the lowest to the highest.
+1. dostępu do sieci ¦ network access
+2. internetowa (IP) ¦ internet (IP)
+3. transportowa (TCP, UDP) ¦ transport (TCP, UDP)
+4. aplikacji (HTTP, DNS) ¦ application (HTTP, DNS)
+> Dane strony WWW przechodzą przy wysyłaniu od warstwy aplikacji w dół. ¦ When sending, web page data goes from the application layer down.
+? [2] Przyjrzyj się schematowi sieci. Jaka to topologia? ¦ Look at the network diagram. Which topology is it?
+^ gwiazda
++ Gwiazda ¦ Star § Każdy komputer ma osobny przewód do środkowego urządzenia. ¦ Each computer has its own cable to the central device.
+- Pierścień ¦ Ring § W pierścieniu komputery łączą się kolejno w zamknięty krąg. ¦ In a ring, computers form a closed loop.
+- Magistrala ¦ Bus § W magistrali wszystkie komputery wiszą na jednym wspólnym przewodzie. ¦ In a bus, all computers share one cable.
+- Pełna siatka ¦ Full mesh § W pełnej siatce każdy komputer łączy się z każdym. ¦ In a full mesh, every computer connects to every other.
+= jez
+@ JavaScript/js2
+?D [1] Połącz angielskie słowo z polskim. ¦ Match the English word with the Polish one.
+: loop => pętla
+: array => tablica
+: string => napis
+: thread => wątek
+: queue => kolejka
+> Te słowa pojawiają się w dokumentacji i komunikatach błędów. ¦ These words appear in documentation and error messages.
+?D [2] Połącz fragment komunikatu z przyczyną. ¦ Match the message fragment with its cause.
+: “is not defined” => użyto nieznanej nazwy ¦ an unknown name was used
+: “out of range” => indeks lub wartość poza zakresem ¦ an index or value outside the range
+: “permission denied” => brak uprawnień ¦ missing permissions
+: “syntax error” => błąd w zapisie kodu ¦ a mistake in how the code is written
+> Dobre odczytanie komunikatu skraca szukanie błędu. ¦ Reading the message well shortens debugging.
+?L [1] A loop inside another loop is called a ___ loop. (jedno słowo: „zagnieżdżona”) ¦ A loop inside another loop is called a ___ loop. (one word)
++ nested
+> „Nested” znaczy zagnieżdżony. ¦ “Nested” means placed inside another.
+?L [1] W Scrumie krótkie, codzienne spotkanie zespołu to Daily ___. ¦ In Scrum, the short everyday team meeting is the Daily ___.
++ Scrum | Standup | Stand-up
+> Trwa najwyżej 15 minut i służy planowaniu najbliższego dnia pracy. ¦ It lasts at most 15 minutes and plans the next day of work.
+@ https://scrumguides.org/|Przewodnik po Scrumie|The Scrum Guide
+?P [1] W Scrumie o kolejności zadań w backlogu produktu decyduje Product Owner. ¦ In Scrum, the Product Owner decides the order of the product backlog.
+> Zespół doradza i szacuje, ale za kolejność odpowiada Product Owner. ¦ The team advises and estimates, but the Product Owner is accountable for the order.
+? [2] Które informacje zwrotne o kodzie są konstruktywne? (kilka) ¦ Which code review comments are constructive? (several)
++ „Nazwa `x2` nic mi nie mówi, może `cenaBrutto`?” ¦ “The name `x2` tells me nothing, maybe `grossPrice`?” § Wskazuje miejsce i podaje propozycję. ¦ It points at a place and offers a suggestion.
++ „Dla pustej listy ta metoda zgłosi wyjątek, dodajmy warunek.” ¦ “This method throws for an empty list, let’s add a check.” § Opisuje konkretny przypadek i rozwiązanie. ¦ It describes a concrete case and a fix.
+- „Kto to w ogóle pisał?” ¦ “Who even wrote this?” § Ocenia osobę, a nie kod. ¦ It judges the person, not the code.
+- „Słabe, popraw.” ¦ “Weak, fix it.” § Nie mówi, co i dlaczego poprawić. ¦ It does not say what to change or why.
+?K [1] Ułóż etapy rozwiązywania sporu w zespole. ¦ Order the steps of solving a team conflict.
+1. Spokojne nazwanie problemu ¦ Calmly name the problem
+2. Wysłuchanie obu stron ¦ Hear both sides
+3. Szukanie rozwiązań ¦ Look for solutions
+4. Wspólna decyzja ¦ Decide together
+5. Sprawdzenie, czy działa ¦ Check that it works
+> Rozwiązanie wybrane przed wysłuchaniem stron często pomija prawdziwą przyczynę. ¦ A solution chosen before listening often misses the real cause.
