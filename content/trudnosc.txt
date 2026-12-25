@@ -1,4 +1,4 @@
-# Trudność pytań z banku KapiQuizExam: 1 łatwe, 2 średnie, 3 trudne. Ocena redakcyjna (22.12.2026), nie statystyczna.
+# Trudność pytań z banku CappyQuizExam: 1 łatwe, 2 średnie, 3 trudne. Ocena redakcyjna (22.12.2026), nie statystyczna.
 # Nowe pytania bez wpisu dostają ocenę z długości i kodu; tools/build.js wypisze ich listę.
 bhp: 5swsdh=1 5k5ziy=1 vucr7t=2 oqxcix=2 ht12ue=1 sa3bxq=2 fj74pv=1 a8swgo=1 mctbfe=1 rywbob=2 aemt7e=2 9rl2q9=2 3dhlv3=1 0bt8tp=2 peoef1=1 t7rt6w=1 skg25j=1 rik9nv=1 96exhl=1 n6bx5e=1
 js: 2i0ac3=1 vvac1p=2 ojl8v8=2 2lbu27=2 8rdozy=2 qlirh2=3 r4z36b=1 2j12xr=2 p6x8in=1 l68un7=2 c7z5n2=1 gv1m5r=2 aqz25k=2 njnz68=1 gamyys=2 0t0qh0=2 8icari=1 ta7nkz=3 3x0szf=1 9t2irl=1 pqok3h=2 3s1lqa=1 h2wgbq=3 1qfbh0=2 yyy6wo=1 umh2q9=2 atyobx=1 dvcp59=2 59wdju=2 few3h2=1 m5106g=2 j4pd84=2 1hyk1n=2 jvlwdz=2 f0zsdo=2 wzw8j3=2 nci1aa=1 nt73bb=1 8xmf4n=2 vxk5ob=1 9o1wly=3

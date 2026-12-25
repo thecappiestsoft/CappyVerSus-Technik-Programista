@@ -1,6 +1,6 @@
 /* Telefon gracza: dołączanie, poczekalnia, mecz. Nie ma tu bazy pytań; wszystko przychodzi od gospodarza i jest sprawdzane przed pokazaniem. */
 (() => {
-  const KV = globalThis.KV, KR = globalThis.KapiRoom, U = KV.ui, K = KV.kapi, T = KV.store, { L, h, btn } = U, P = KV.phone = {}, $ = id => document.getElementById(id);
+  const KV = globalThis.KV, KR = globalThis.CappyRoom, U = KV.ui, K = KV.kapi, T = KV.store, { L, h, btn } = U, P = KV.phone = {}, $ = id => document.getElementById(id);
   const dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:', par = new URLSearchParams(location.search), cfg = () => ({ app: KV.G.id, lang: U.lang, nicks: 'approve', ...(dev && par.has('broker') ? { brokers: ['ws://127.0.0.1:' + parseInt(par.get('broker'), 10)] } : {}), ...(dev && par.has('local') ? { local: true } : {}) });
   let g = null, off = 0, stage = null, pend = null, key = '', shown = '', saved = '', best = 1e9; const now = () => Date.now() + off, apply = () => { const s = T.d.set, r = document.documentElement; U.lang = s.lang || (/^pl/i.test(navigator.language || 'pl') ? 'pl' : 'en'); r.lang = U.lang; r.dataset.motion = s.motion; r.dataset.contrast = s.contrast ? 'hi' : ''; r.dataset.theme = s.theme === 'day' ? 'day' : 'night'; r.style.fontSize = s.scale + '%'; KV.sound.on = s.sound; KV.sound.vol = s.vol; };
   /* ---- dane od gospodarza ---- */

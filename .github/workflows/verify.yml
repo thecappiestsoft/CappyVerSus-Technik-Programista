@@ -31,10 +31,10 @@ jobs:
       - name: Pytania, silnik i wszystkie tryby
         run: node tools/build.js && node tools/test.js && node tools/check-code.js
       - name: Pusta gra z szablonu
-        run: node tools/szablon.js ../KapiVerSus-szablon
+        run: node tools/szablon.js ../CappyVerSus-szablon
       - name: Wersja w jednym pliku
         run: node tools/bundle.js
       - uses: actions/upload-artifact@v4
         with:
-          name: KapiVerSus-Technik-Programista
+          name: CappyVerSus-Technik-Programista
           path: dist/

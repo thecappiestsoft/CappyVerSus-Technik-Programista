@@ -12,7 +12,7 @@ for (const q of KQ.BANK) if (!D[q.id]) { D[q.id] = guess(q); fresh.push(q.id + '
 const known = new Set([...KQ.BANK.map(q => q.id), ...KQ.GEN.map(g => 'g:' + g.id)]), gone = Object.keys(D).filter(k => !known.has(k)); gone.forEach(k => delete D[k]);
 if (fresh.length) console.log('Nowe w banku, trudność oszacowana (dopisz do content/trudnosc.txt):', fresh.join(' ')); if (gone.length) console.log('Wpisy trudności bez pytania:', gone.join(' '));
 const L = [], li = new Map(), out = [], ids = new Set();
-const link = (k, w) => { if (li.has(k)) return li.get(k); let v; if (/^https:/.test(k)) { v = k.split('|'); if (v.length !== 3) fail(`${w} odnośnik potrzebuje adresu i dwóch tytułów`); } else { const [c, l] = k.split('/'), t = courses[c] && courses[c][l]; if (!t) return fail(`${w} nie ma lekcji ${k}`); const n = 'KapiPasta ' + c.replace('-', ' '); v = [`https://app.cappysoft.pl/KapiPasta-${c}/`, `${n}: ${t[0]}`, `${n}: ${t[1]}`]; } li.set(k, L.push(v) - 1); return L.length - 1; };
+const link = (k, w) => { if (li.has(k)) return li.get(k); let v; if (/^https:/.test(k)) { v = k.split('|'); if (v.length !== 3) fail(`${w} odnośnik potrzebuje adresu i dwóch tytułów`); } else { const [c, l] = k.split('/'), t = courses[c] && courses[c][l]; if (!t) return fail(`${w} nie ma lekcji ${k}`); const n = 'CappyPasta ' + c.replace('-', ' '); v = [`https://app.cappysoft.pl/CappyPasta-${c}/`, `${n}: ${t[0]}`, `${n}: ${t[1]}`]; } li.set(k, L.push(v) - 1); return L.length - 1; };
 const files = demo ? ['przyklad.txt'] : fs.readdirSync(C).filter(f => /^\d.*\.txt$/.test(f)).sort();
 for (const f of files) {
   const r = KV.qtext.parse(fs.readFileSync(path.join(C, f), 'utf8'), { known: KQ.SECTIONS }); for (const e of r.errors) fail(`${f}:${e.line} ${e.msg.split('|')[0]}`);

@@ -1,4 +1,4 @@
-/* Rysunki do pytań KapiVerSus (własne SVG, kolor z tekstu). Opis dla czytnika ekranu nie zdradza odpowiedzi. */
+/* Rysunki do pytań CappyVerSus (własne SVG, kolor z tekstu). Opis dla czytnika ekranu nie zdradza odpowiedzi. */
 (() => {
   const KV = globalThis.KV = globalThis.KV || {}, f = (w, hh, alt, b) => ({ alt, svg: `<svg viewBox="0 0 ${w} ${hh}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" font-family="ui-monospace,Consolas,monospace" font-size="16">${b}</svg>` });
   const t = (x, y, s, a = '') => `<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" ${a}>${s}</text>`, pc = (x, y) => `<rect x="${x - 22}" y="${y - 16}" width="44" height="28" rx="4"/><path d="M${x - 12} ${y + 19}h24M${x} ${y + 12}v7"/>`;

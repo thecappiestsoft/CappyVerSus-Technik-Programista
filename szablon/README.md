@@ -1,14 +1,14 @@
-# KapiVerSus
+# CappyVerSus
 
-**Pusta gra quizowa z kapibarami, bez pytań.** Dodajesz własne w zakładce „Pytania” albo robisz z niej nową grę. Ma wszystkie tryby, pokoje z telefonami (KapiRoom), kapibary, kapiboty, turniej, sezon klasy, postępy i edytor pytań.
+**Pusta gra quizowa z kapibarami, bez pytań.** Dodajesz własne w zakładce „Pytania” albo robisz z niej nową grę. Ma wszystkie tryby, pokoje z telefonami (CappyRoom), kapibary, kapiboty, turniej, sezon klasy, postępy i edytor pytań.
 
-**Otwórz:** https://app.cappysoft.pl/KapiVerSus/ albo `index.html` z dysku.
+**Otwórz:** https://app.cappysoft.pl/CappyVerSus/ albo `index.html` z dysku.
 
-Przykład gotowej gry: [KapiVerSus Technik Programista](https://github.com/thecappiestsoft/KapiVerSus-Technik-Programista).
+Przykład gotowej gry: [CappyVerSus Technik Programista](https://github.com/thecappiestsoft/CappyVerSus-Technik-Programista).
 
 ## Nowa gra krok po kroku
 
-1. **Skopiuj folder** i nazwij go jak grę, np. `KapiVerSus-Chemia`.
+1. **Skopiuj folder** i nazwij go jak grę, np. `CappyVerSus-Chemia`.
 2. **`js/gra.js`**: nazwa, `id`, adres, działy i zakresy. Każde pole ma opis. `id` musi być inne w każdej grze, bo oddziela pokoje i dane w przeglądarce.
 3. **`content/1-pytania.txt`**: pytania. Wzory wszystkich rodzajów są w `content/przyklad.txt`. Można też pisać w zakładce „Pytania” w aplikacji i zapisać plik.
 4. **`icon.svg`** i `js/figures.js` (rysunki do pytań), jeśli są potrzebne. Kolory są zmiennymi na początku `css/app.css`.
@@ -21,7 +21,7 @@ node tools/bundle.js
 ```
 
 6. **Opublikuj** cały folder pod adresem z pola `url`. Telefony wchodzą na `…/gracz/`.
-7. **Dopisz `id` do listy `APPS`** w `KapiRoom/dolacz/index.html`, żeby wspólna strona dołączania znała nową grę. Do tego czasu ustaw w `js/gra.js` pole `join: ''`: na rzutniku będzie wtedy adres gry.
+7. **Dopisz `id` do listy `APPS`** w `CappyRoom/dolacz/index.html`, żeby wspólna strona dołączania znała nową grę. Do tego czasu ustaw w `js/gra.js` pole `join: ''`: na rzutniku będzie wtedy adres gry.
 
 Żeby zobaczyć grę z przykładami, uruchom `node tools/build.js --przyklad`. Zwykłe `node tools/build.js` wraca do własnych pytań.
 
@@ -49,10 +49,10 @@ Gra działa od kilku pytań, ale powtarza je. Rozsądny początek to 40 pytań i
 
 ## Poprawki silnika
 
-Silnik i jego testy są w projekcie KapiVerSus-Technik-Programista. Żeby przenieść nowsze poprawki do innej gry, uruchom w jego folderze:
+Silnik i jego testy są w projekcie CappyVerSus-Technik-Programista. Żeby przenieść nowsze poprawki do innej gry, uruchom w jego folderze:
 
 ```powershell
-node tools/szablon.js ../KapiVerSus-Chemia --silnik
+node tools/szablon.js ../CappyVerSus-Chemia --silnik
 ```
 
 Nie zmienia to ustawień, pytań, rysunków, ikony ani README. Własnych zmian w pozostałych plikach `js/` i `css/` nie zachowuje.

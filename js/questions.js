@@ -1,4 +1,4 @@
-/* QuestionService: jedna lista pytań z trzech źródeł (bank KapiQuizExam, pytania KapiVerSus, własne), dobór, przygotowanie, ocena odpowiedzi.
+/* QuestionService: jedna lista pytań z trzech źródeł (bank CappyQuizExam, pytania CappyVerSus, własne), dobór, przygotowanie, ocena odpowiedzi.
    Nie dotyka strony ani sieci. Losowość bierze z M.seed, więc ten sam mecz da się odtworzyć. */
 (() => {
   const KV = globalThis.KV = globalThis.KV || {}, KQ = globalThis.KQ = globalThis.KQ || {}, Q = KV.qs = { own: [] };

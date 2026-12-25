@@ -1,4 +1,4 @@
-# Pytania autorskie KapiVerSus: wspólne dla INF.03 i INF.04
+# Pytania autorskie CappyVerSus: wspólne dla INF.03 i INF.04
 = bhp
 @ https://www.pip.gov.pl/|Państwowa Inspekcja Pracy|National Labour Inspectorate
 ?P [1] Za stan BHP w firmie odpowiada pracodawca, nawet gdy zatrudnia specjalistę BHP. ¦ The employer is responsible for workplace safety, even after hiring a safety specialist.

@@ -1,4 +1,4 @@
-/* KapiVerSus: kosmiczna gra imprezowa z kapibarami. Gruby ciemny kontur, kremowe panele, mandarynkowe planety. */
+/* CappyVerSus: kosmiczna gra imprezowa z kapibarami. Gruby ciemny kontur, kremowe panele, mandarynkowe planety. */
 :root{--ink:#1b1230;--bg:#0e1738;--bg2:#1c3f78;--glow:#1b8f94;--on:#fff4dc;--ondim:#b9c8ec;--panel:#fff6e3;--panel2:#fbe5bf;--tx:#241a3a;--dim:#675a78;--or:#ff8a2b;--te:#22b3a8;--go:#ffcf3a;--pk:#f2719a;--bl:#5b9df5;--vi:#a983ee;--gr:#7fc95a;--rd:#e8534f;--ok:#1f8a4c;--no:#c92f48;--okb:#c9f2cf;--nob:#ffd3d6;--b:3px solid var(--ink);--r:18px;--head:"Segoe UI Black","Avenir Next Heavy","Arial Black","Roboto Black",system-ui,sans-serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--mono:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;color-scheme:light}
 [data-theme=day]{--bg:#7fd8d4;--bg2:#c9f3e6;--glow:#ffe9a8;--on:#17324a;--ondim:#2c5566}
 [data-contrast=hi]{--bg:#000;--bg2:#000;--glow:#000;--on:#fff;--ondim:#fff;--panel:#fff;--panel2:#fff;--tx:#000;--dim:#222;--ok:#006b2e;--no:#a8001d}

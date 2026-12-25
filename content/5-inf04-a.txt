@@ -1,4 +1,4 @@
-# Pytania autorskie KapiVerSus: INF.04, algorytmy, projektowanie, języki, obiektowość
+# Pytania autorskie CappyVerSus: INF.04, algorytmy, projektowanie, języki, obiektowość
 = algo
 @ Algorytmy/ra-zlozonosc
 ?K [2] Ułóż złożoności od najszybszej do najwolniejszej dla dużych danych. ¦ Order the complexities from the fastest to the slowest for large inputs.

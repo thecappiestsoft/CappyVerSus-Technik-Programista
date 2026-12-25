@@ -1,4 +1,4 @@
-# Pytania autorskie KapiVerSus: INF.04, aplikacje desktopowe, mobilne i webowe, testy
+# Pytania autorskie CappyVerSus: INF.04, aplikacje desktopowe, mobilne i webowe, testy
 = desk
 @ WPF/kontrolki
 ?D [1] Połącz kontrolkę WPF z zastosowaniem. ¦ Match the WPF control with its use.

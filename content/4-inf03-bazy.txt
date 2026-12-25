@@ -1,4 +1,4 @@
-# Pytania autorskie KapiVerSus: INF.03, bazy danych. Zapytania sprawdza tools/check-code.js na SQLite z tabelą ksiazki
+# Pytania autorskie CappyVerSus: INF.03, bazy danych. Zapytania sprawdza tools/check-code.js na SQLite z tabelą ksiazki
 = dbp
 @ Bazy-Danych/klucze
 ?P [1] Klucz podstawowy nie może się powtarzać ani mieć wartości NULL. ¦ A primary key cannot repeat or be NULL.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Uruchamia kod z pytań autorskich (content/*.txt): JavaScript w Node, Python i SQL (SQLite) w Pythonie. Bank KapiQuizExam ma własny taki test. */
+/* Uruchamia kod z pytań autorskich (content/*.txt): JavaScript w Node, Python i SQL (SQLite) w Pythonie. Bank CappyQuizExam ma własny taki test. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), { spawnSync } = require('child_process'), ROOT = path.join(__dirname, '..'), C = path.join(ROOT, 'content'); require(path.join(ROOT, 'js/qtext.js'));
 let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('BŁĄD ' + m); } }, plain = x => [].concat(x)[0].replace(/^`|`$/g, ''), py = [], norm = s => String(s).trim().split(/\s+/).join(' ');

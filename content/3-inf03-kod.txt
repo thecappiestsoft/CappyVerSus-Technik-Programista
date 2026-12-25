@@ -1,4 +1,4 @@
-# Pytania autorskie KapiVerSus: INF.03, JavaScript, PHP i narzędzia
+# Pytania autorskie CappyVerSus: INF.03, JavaScript, PHP i narzędzia
 = js
 @ JavaScript/zm1
 ?P [1] Zmiennej zadeklarowanej przez `const` nie można przypisać nowej wartości. ¦ A variable declared with `const` cannot be assigned a new value.

@@ -1,4 +1,4 @@
-# Pytania autorskie KapiVerSus: INF.03, strona (HTML, CSS, grafika i publikacja)
+# Pytania autorskie CappyVerSus: INF.03, strona (HTML, CSS, grafika i publikacja)
 = html
 @ HTML/te1
 ?P [1] Strona powinna mieć jeden główny nagłówek `<h1>`, a podtytuły zapisuje się przez `<h2>` i `<h3>`. ¦ A page should have one main `<h1>` heading, with subheadings in `<h2>` and `<h3>`.

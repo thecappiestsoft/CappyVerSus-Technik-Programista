@@ -1,14 +1,14 @@
-# KapiVerSus Technik Programista
+# CappyVerSus Technik Programista
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiVerSus Technik Programista na CappySoft.pl](https://cappysoft.pl/2026/12/22/kapiversus-technik-programista/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyVerSus Technik Programista na CappySoft.pl](https://cappysoft.pl/2026/12/22/kapiversus-technik-programista/)
 
 **Kapibary w goglach grają o gorące źródło, a po drodze powtarzają materiał z INF.03 i INF.04.** Pojedynki, król wzgórza, drużyny, wspólna walka z Wielkim Bugiem, turniej klasowy i spokojny trening. Jeden komputer, kilka osób przy jednym ekranie albo cała klasa z telefonami. Bez konta, instalowania i śledzenia, po polsku i angielsku.
 
 Nieoficjalna pomoc naukowa, niezwiązana z CKE ani OKE. Pytania nie pochodzą z arkuszy.
 
-**Zagraj:** https://app.cappysoft.pl/KapiVerSus-Technik-Programista/
+**Zagraj:** https://app.cappysoft.pl/CappyVerSus-Technik-Programista/
 
-**Uruchomienie z dysku:** otwórz `index.html` albo jednoplikową wersję `dist/KapiVerSus-Technik-Programista.html`. Internet jest potrzebny tylko do pokoju z telefonami.
+**Uruchomienie z dysku:** otwórz `index.html` albo jednoplikową wersję `dist/CappyVerSus-Technik-Programista.html`. Internet jest potrzebny tylko do pokoju z telefonami.
 
 ## Tryby (47)
 
@@ -36,11 +36,11 @@ Do wyboru są też: egzamin (**INF.03**, **INF.04** albo **combo**), działy, ro
 
 | Źródło | Liczba |
 | --- | --- |
-| kopia banku KapiQuizExam | 553 |
+| kopia banku CappyQuizExam | 553 |
 | szablony losujące liczby | 30 |
-| nowe pytania KapiVerSus | 215 |
+| nowe pytania CappyVerSus | 215 |
 
-Z pytań jednokrotnego wyboru powstają też zdania prawda/fałsz. Nowe pytania to: prawda/fałsz 53, wielokrotny wybór 23, kolejność 31, pary 46, luka 38, jedna odpowiedź 7, wiersz kodu 17. Każde ma wyjaśnienie, trudność i dział, a większość odnośnik do lekcji KapiPasta lub źródła. Przykłady kodu, które da się uruchomić, sprawdza `tools/check-code.js`.
+Z pytań jednokrotnego wyboru powstają też zdania prawda/fałsz. Nowe pytania to: prawda/fałsz 53, wielokrotny wybór 23, kolejność 31, pary 46, luka 38, jedna odpowiedź 7, wiersz kodu 17. Każde ma wyjaśnienie, trudność i dział, a większość odnośnik do lekcji CappyPasta lub źródła. Przykłady kodu, które da się uruchomić, sprawdza `tools/check-code.js`.
 
 Trudność ocenia autor, nie statystyka z prawdziwych egzaminów.
 
@@ -93,18 +93,18 @@ Gospodarz ma klucz w pamięci przeglądarki. Kto obsługuje ten komputer, może 
 
 Czysty HTML, CSS i JavaScript, bez zależności. `js/engine.js` to automat stanów bez dostępu do ekranu i zegara, `js/modes.js` to rejestr trybów: nowy wariant to jeden wpis. Nazwa, adres, egzaminy i działy są w `js/gra.js`.
 
-**Inne gry VerSus:** pusta gra bez pytań to osobny projekt, [KapiVerSus](https://github.com/thecappiestsoft/KapiVerSus). `node tools/szablon.js ../NowaGra` tworzy pustą grę z tego samego silnika, bez pytań. Z dopiskiem `--silnik` przenosi późniejsze poprawki do gotowej gry i nie rusza jej treści.
+**Inne gry VerSus:** pusta gra bez pytań to osobny projekt, [CappyVerSus](https://github.com/thecappiestsoft/CappyVerSus). `node tools/szablon.js ../NowaGra` tworzy pustą grę z tego samego silnika, bez pytań. Z dopiskiem `--silnik` przenosi późniejsze poprawki do gotowej gry i nie rusza jej treści.
 
 | Polecenie | Co robi |
 | --- | --- |
 | `node tools/test.js` | silnik, wszystkie tryby, pytania, zapis |
 | `node tools/browser-test.js` | mecze w Chrome lub Edge, także z telefonami przez lokalny broker (część: `ekrany`, `rodzaje`, `klasa`, `pojedynek`, `pliki`) |
 | `node tools/check-code.js` | uruchamia przykłady kodu z pytań |
-| `node tools/sync.js` | odświeża kopię banku z sąsiedniego KapiQuizExam |
+| `node tools/sync.js` | odświeża kopię banku z sąsiedniego CappyQuizExam |
 | `node tools/build.js` | składa `content/*.txt` w `js/extra.js`, wpisuje tytuły stron |
 | `node tools/szablon.js` | pusta gra VerSus albo aktualizacja jej silnika |
 | `node tools/bundle.js` | tworzy `dist/` |
 
-Pokoje obsługuje kopia KapiRoom (`js/kapi-room.js`, aplikacja `kapiversus-technik`). Telefony wchodzą na `…/KapiVerSus-Technik-Programista/gracz/`, więc do gry z telefonami strona musi być opublikowana. Na rzutniku jest adres [wspólnej strony dołączania](https://app.cappysoft.pl/KapiRoom/dolacz/), a kod QR prowadzi prosto do gry.
+Pokoje obsługuje kopia CappyRoom (`js/kapi-room.js`, aplikacja `kapiversus-technik`). Telefony wchodzą na `…/CappyVerSus-Technik-Programista/gracz/`, więc do gry z telefonami strona musi być opublikowana. Na rzutniku jest adres [wspólnej strony dołączania](https://app.cappysoft.pl/CappyRoom/dolacz/), a kod QR prowadzi prosto do gry.
 
 Licencja MIT. © 2026 [CappySoft.pl](https://cappysoft.pl)

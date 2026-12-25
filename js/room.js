@@ -1,6 +1,6 @@
-/* Pokój po stronie gospodarza: KapiRoom ↔ sesja meczu. Telefony dostają tylko E.view() i własne E.personal(); pełny mecz z kluczem zostaje w tej karcie. */
+/* Pokój po stronie gospodarza: CappyRoom ↔ sesja meczu. Telefony dostają tylko E.view() i własne E.personal(); pełny mecz z kluczem zostaje w tej karcie. */
 (() => {
-  const KV = globalThis.KV, KR = globalThis.KapiRoom, U = KV.ui, K = KV.kapi, T = KV.store, E = KV.engine, S = KV.session, MO = KV.modes, { L, h, btn } = U, A = KV.app, R = KV.room = { host: null, busy: false, err: '', looks: {}, sel: null, me: false, bots: 0, lvl: 2, pick: 'auto' };
+  const KV = globalThis.KV, KR = globalThis.CappyRoom, U = KV.ui, K = KV.kapi, T = KV.store, E = KV.engine, S = KV.session, MO = KV.modes, { L, h, btn } = U, A = KV.app, R = KV.room = { host: null, busy: false, err: '', looks: {}, sel: null, me: false, bots: 0, lvl: 2, pick: 'auto' };
   const own = location.protocol === 'file:', dev = own || /^(localhost|127\.0\.0\.1)$/.test(location.hostname), PUB = KV.G.url + 'gracz/', par = new URLSearchParams(location.search);
   R.cfg = () => ({ app: KV.G.id, lang: U.lang, nicks: 'approve', joinPage: own || location.href.startsWith(KV.G.url) ? KV.G.join || '' : '', joinUrl: own ? PUB : new URL(A.phonePage(), location.href.split(/[?#]/)[0]).href.replace(/index\.html$/, '') + (dev ? location.search : ''), ...(dev && par.has('broker') ? { brokers: ['ws://127.0.0.1:' + parseInt(par.get('broker'), 10)] } : {}), ...(dev && par.has('local') ? { local: true } : {}) });
   const ppl = () => R.host ? R.host.people.filter(p => !p.pilot) : [], live = () => ppl().filter(p => p.online);
