@@ -6,7 +6,7 @@
   T.clean = (d = {}) => {
     d = isO(d) ? d : {}; const s = isO(d.set) ? d.set : {}, p = isO(d.me) ? d.me : {}, t = isO(d.st) ? d.st : {};
     return {
-      v: 1, set: { lang: ['pl', 'en'].includes(s.lang) ? s.lang : '', theme: ['night', 'day', 'auto'].includes(s.theme) ? s.theme : 'night', sound: s.sound !== false, vol: num(s.vol, .5, 0, 1), scale: [90, 100, 115, 130, 150].includes(s.scale) ? s.scale : 100, contrast: !!s.contrast, motion: ['auto', 'off', 'on'].includes(s.motion) ? s.motion : 'auto', confirm: !!s.confirm },
+      v: 1, set: { lang: ['pl', 'en'].includes(s.lang) ? s.lang : '', theme: ['night', 'day', 'auto'].includes(s.theme) ? s.theme : 'night', sound: s.sound !== false, vol: num(s.vol, .5, 0, 1), scale: [90, 100, 115, 130, 150].includes(s.scale) ? s.scale : 100, contrast: !!s.contrast, motion: ['auto', 'off', 'on'].includes(s.motion) ? s.motion : 'auto', confirm: !!s.confirm, keys: s.keys !== false },
       me: { nick: str(p.nick, 24), look: look(p.look), xp: num(p.xp) },
       st: { games: num(t.games), wins: num(t.wins), ok: num(t.ok), all: num(t.all), best: num(t.best), perfect: num(t.perfect), duel: num(t.duel), king: num(t.king), boss: num(t.boss), cup: num(t.cup), room: num(t.room), sprint: num(t.sprint), exam: num(t.exam, 0, 0, 100), fixed: num(t.fixed), modes: dict(t.modes, pair, 200), secs: dict(t.secs, pair, 60), days: Array.isArray(t.days) ? t.days.filter(x => /^\d{4}-\d\d-\d\d$/.test(x)).slice(-400) : [], daily: dict(t.daily, v => num(v, undefined), 400) },
       q: dict(d.q, v => Array.isArray(v) ? [num(v[0]), num(v[1]), v[2] ? 1 : 0, num(v[3])] : undefined, 6000),

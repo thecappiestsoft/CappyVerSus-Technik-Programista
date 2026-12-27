@@ -6,7 +6,12 @@
   U.B = t => Array.isArray(t) ? t[U.lang === 'en' ? 1 : 0] : t;
   const add = (e, k) => { for (const c of k.flat(9)) if (c != null && c !== false && c !== '') e.append(c instanceof Node ? c : String(c)); return e; };
   const h = U.h = (tag, at = {}, ...kids) => { const e = D.createElement(tag); for (const k in at) { const v = at[k]; if (v == null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else if (['value', 'checked', 'disabled', 'open', 'selected', 'hidden'].includes(k)) e[k] = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v === true ? '' : v); } return add(e, kids); };
-  U.fill = (e, ...k) => { e.replaceChildren(); return add(e, k); };
+  /* cappy-a11y v1 – odświeżenie części ekranu nie gubi fokusu: wraca na ten sam przycisk, a gdy go już nie ma, na sąsiedni tego samego rodzaju */
+  const FOK = 'button,a[href],input,select,textarea,summary,[tabindex="0"]', opis = x => x.getAttribute('aria-label') || x.textContent;
+  U.fill = (e, ...k) => {
+    const a = D.activeElement, was = a && a !== e && a !== D.body && e.contains(a) && a.matches(FOK), t = was && opis(a), typ = was && (x => x.tagName === a.tagName && x.className.split(' ')[0] === a.className.split(' ')[0]), at = was ? [...e.querySelectorAll(FOK)].filter(typ).indexOf(a) : -1, cur = was && 'selectionStart' in a ? [a.selectionStart, a.selectionEnd] : null; e.replaceChildren(); add(e, k);
+    if (was && !e.contains(D.activeElement)) { const l = [...e.querySelectorAll(FOK)].filter(x => typ(x) && !x.disabled), same = l.filter(x => opis(x) === t), n = same.includes(l[at]) ? l[at] : same[0] || l[Math.min(at, l.length - 1)]; if (n) { n.focus({ preventScroll: true }); if (cur && cur[0] !== null && n.setSelectionRange) try { n.setSelectionRange(...cur); } catch (x) { /* pole bez zaznaczenia */ } } } return e;
+  };
   U.btn = (t, f, at = {}) => h('button', { type: 'button', onclick: f, ...at, class: 'btn ' + (at.class || '') }, at.icon ? U.ico(at.icon) : null, h('span', {}, L(t)));
   /* wyłącznie własne rysunki; nigdy tekst od graczy */
   U.svg = (s, cls = '') => { const e = h('span', { class: 'svg ' + cls, 'aria-hidden': 'true' }); e.innerHTML = s; return e; };
@@ -27,7 +32,7 @@
   /* ---- komunikaty i okna ---- */
   U.say = t => { const e = D.getElementById('live'); if (e) { e.textContent = ''; setTimeout(() => { e.textContent = L(t); }, 60); } };
   U.toast = (t, face) => { const e = D.getElementById('toast'); if (!e) return; U.fill(e, face ? U.svg(K.head(face)) : null, h('span', {}, L(t))); e.classList.add('on'); clearTimeout(U._t); U._t = setTimeout(() => { e.classList.remove('on'); }, 4200); };
-  U.dialog = (title, body, buttons = [['Zamknij|Close', null, 'go']], cls = '') => new Promise(res => { const d = D.getElementById('dlg'); if (d.open) d.close(); let val = null; d.className = 'dlg ' + cls; U.fill(d, h('h2', {}, L(title)), body, buttons.length ? h('div', { class: 'row end' }, buttons.map(([t, v, c]) => U.btn(t, () => { val = v; d.close(); }, { class: c || '' }))) : null); d.onclose = () => { d.onclose = null; d.replaceChildren(); res(val); }; d.showModal(); });
+  U.dialog = (title, body, buttons = [['Zamknij|Close', null, 'go']], cls = '') => new Promise(res => { const d = D.getElementById('dlg'); if (d.open) d.close(); let val = null; d.setAttribute('aria-label', L(title)); d.className = 'dlg ' + cls; U.fill(d, h('h2', {}, L(title)), body, buttons.length ? h('div', { class: 'row end' }, buttons.map(([t, v, c]) => U.btn(t, () => { val = v; d.close(); }, { class: c || '' }))) : null); d.onclose = () => { d.onclose = null; d.replaceChildren(); res(val); }; d.showModal(); });
   U.ask = (title, text, yes = 'Tak|Yes', no = 'Anuluj|Cancel') => U.dialog(title, h('p', {}, L(text)), [[no, false], [yes, true, 'go']]);
   U.pl = (n, a, b, c) => n === 1 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
   U.cnt = (n, pl, en) => { const [a, b, c] = pl.split(','), [x, y] = en.split(','); return `${n} ${U.lang === 'en' ? (n === 1 ? x : y) : U.pl(n, a, b, c)}`; };
