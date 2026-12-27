@@ -138,7 +138,7 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
 @media(max-width:620px){.tw th,.tw td{white-space:normal;padding:.4rem .3rem;font-size:.86rem;line-height:1.25}.tw thead th{font-size:.72rem;hyphens:auto}.tw tbody th{overflow-wrap:break-word}.finale .tw :is(th,td):nth-last-child(-n+2),.tseas :is(th,td):is(:nth-child(4),:nth-child(5)){display:none}}@media(max-width:350px){.thist :is(th,td):nth-child(4),.tseas :is(th,td):nth-child(6){display:none}}
 .rq{overflow-wrap:anywhere}.revs summary .rq{flex:1;min-width:0}.revs details{min-width:0}.revs{grid-template-columns:minmax(0,1fr)}
 /* cappy-a11y v1: przyklejony pasek nie zasłania miejsca z fokusem, a przy dużym powiększeniu nie zabiera ekranu */
-.lesson{padding:.15em 0}html{scroll-padding-bottom:110px}@media(max-width:400px),(max-height:420px){.startbar{position:static}}
+.lesson{padding:.15em 0}.pmid>*{min-width:0}@media(max-width:400px){.pops select{flex:1 1 100%;max-width:100%}.pmid{flex:1 1 60%}}html{scroll-padding-bottom:110px}@media(max-width:400px),(max-height:420px){.startbar{position:static}}
 
 </style>
 </head>
@@ -831,8 +831,8 @@ KQ.EXAM = { n: 40, min: 60, pass: 20 };
   /* cappy-a11y v1 – odświeżenie części ekranu nie gubi fokusu: wraca na ten sam przycisk, a gdy go już nie ma, na sąsiedni tego samego rodzaju */
   const FOK = 'button,a[href],input,select,textarea,summary,[tabindex="0"]', opis = x => x.getAttribute('aria-label') || x.textContent;
   U.fill = (e, ...k) => {
-    const a = D.activeElement, was = a && a !== e && a !== D.body && e.contains(a) && a.matches(FOK), t = was && opis(a), typ = was && (x => x.tagName === a.tagName && x.className.split(' ')[0] === a.className.split(' ')[0]), at = was ? [...e.querySelectorAll(FOK)].filter(typ).indexOf(a) : -1, cur = was && 'selectionStart' in a ? [a.selectionStart, a.selectionEnd] : null; e.replaceChildren(); add(e, k);
-    if (was && !e.contains(D.activeElement)) { const l = [...e.querySelectorAll(FOK)].filter(x => typ(x) && !x.disabled), same = l.filter(x => opis(x) === t), n = same.includes(l[at]) ? l[at] : same[0] || l[Math.min(at, l.length - 1)]; if (n) { n.focus({ preventScroll: true }); if (cur && cur[0] !== null && n.setSelectionRange) try { n.setSelectionRange(...cur); } catch (x) { /* pole bez zaznaczenia */ } } } return e;
+    const a = D.activeElement, was = a && a !== e && a !== D.body && e.contains(a) && a.matches(FOK), t = was && opis(a), typ = was && (x => x.tagName === a.tagName && x.className === a.className && !x.disabled), at = was ? [...e.querySelectorAll(FOK)].filter(typ).indexOf(a) : -1, cur = was && 'selectionStart' in a ? [a.selectionStart, a.selectionEnd] : null; e.replaceChildren(); add(e, k);
+    if (was && !e.contains(D.activeElement)) { const l = [...e.querySelectorAll(FOK)].filter(typ), same = l.filter(x => opis(x) === t), n = same.includes(l[at]) ? l[at] : same[0] || l[Math.min(at, l.length - 1)]; if (n) { n.focus({ preventScroll: true }); if (cur && cur[0] !== null && n.setSelectionRange) try { n.setSelectionRange(...cur); } catch (x) { /* pole bez zaznaczenia */ } } } return e;
   };
   U.btn = (t, f, at = {}) => h('button', { type: 'button', onclick: f, ...at, class: 'btn ' + (at.class || '') }, at.icon ? U.ico(at.icon) : null, h('span', {}, L(t)));
   /* wyłącznie własne rysunki; nigdy tekst od graczy */
