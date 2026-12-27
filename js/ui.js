@@ -9,8 +9,8 @@
   /* cappy-a11y v1 – odświeżenie części ekranu nie gubi fokusu: wraca na ten sam przycisk, a gdy go już nie ma, na sąsiedni tego samego rodzaju */
   const FOK = 'button,a[href],input,select,textarea,summary,[tabindex="0"]', opis = x => x.getAttribute('aria-label') || x.textContent;
   U.fill = (e, ...k) => {
-    const a = D.activeElement, was = a && a !== e && a !== D.body && e.contains(a) && a.matches(FOK), t = was && opis(a), typ = was && (x => x.tagName === a.tagName && x.className.split(' ')[0] === a.className.split(' ')[0]), at = was ? [...e.querySelectorAll(FOK)].filter(typ).indexOf(a) : -1, cur = was && 'selectionStart' in a ? [a.selectionStart, a.selectionEnd] : null; e.replaceChildren(); add(e, k);
-    if (was && !e.contains(D.activeElement)) { const l = [...e.querySelectorAll(FOK)].filter(x => typ(x) && !x.disabled), same = l.filter(x => opis(x) === t), n = same.includes(l[at]) ? l[at] : same[0] || l[Math.min(at, l.length - 1)]; if (n) { n.focus({ preventScroll: true }); if (cur && cur[0] !== null && n.setSelectionRange) try { n.setSelectionRange(...cur); } catch (x) { /* pole bez zaznaczenia */ } } } return e;
+    const a = D.activeElement, was = a && a !== e && a !== D.body && e.contains(a) && a.matches(FOK), t = was && opis(a), typ = was && (x => x.tagName === a.tagName && x.className === a.className && !x.disabled), at = was ? [...e.querySelectorAll(FOK)].filter(typ).indexOf(a) : -1, cur = was && 'selectionStart' in a ? [a.selectionStart, a.selectionEnd] : null; e.replaceChildren(); add(e, k);
+    if (was && !e.contains(D.activeElement)) { const l = [...e.querySelectorAll(FOK)].filter(typ), same = l.filter(x => opis(x) === t), n = same.includes(l[at]) ? l[at] : same[0] || l[Math.min(at, l.length - 1)]; if (n) { n.focus({ preventScroll: true }); if (cur && cur[0] !== null && n.setSelectionRange) try { n.setSelectionRange(...cur); } catch (x) { /* pole bez zaznaczenia */ } } } return e;
   };
   U.btn = (t, f, at = {}) => h('button', { type: 'button', onclick: f, ...at, class: 'btn ' + (at.class || '') }, at.icon ? U.ico(at.icon) : null, h('span', {}, L(t)));
   /* wyłącznie własne rysunki; nigdy tekst od graczy */
