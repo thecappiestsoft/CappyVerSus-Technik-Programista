@@ -1,39 +1,37 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="night" data-app="../index.html">
+<html lang="pl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CappyVerSus Technik Programista – dołącz do gry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CappyVerSus Technik Programista – nowy adres</title>
   <meta name="cappy-a11y" content="v1">
-  <meta name="description" content="Dołącz telefonem do gry na żywo w CappyVerSus Technik Programista. © 2026 CappySoft.pl">
-  <meta name="theme-color" content="#0e1738">
+  <meta name="description" content="CappyVerSus Technik Programista jest teraz częścią CappyVerSus. Postępy przechodzą same. © 2026 CappySoft.pl">
+  <link rel="canonical" href="https://app.cappysoft.pl/CappyVerSus/gracz/">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/app.css">
+  <script>
+    /* Stary adres: przenosi do wspólnej gry razem z kodem pokoju. Postępy są w pamięci tej samej domeny i przechodzą przy pierwszym otwarciu. */
+    (() => {
+      const q = new URLSearchParams(location.search); q.set('gra', 'technik');
+      location.replace('../../CappyVerSus/gracz/?' + q + location.hash);
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0e1738; color: #fff; font: 18px/1.5 system-ui, sans-serif; }
+    main { max-width: 34rem; padding: 24px; text-align: center; }
+    img { width: 112px; height: 112px; }
+    h1 { font-size: 1.6rem; }
+    a { color: #ffd27a; font-weight: 700; display: inline-block; padding: 10px; }
+    a:focus-visible { outline: 3px solid #fff; border-radius: 8px; }
+  </style>
 </head>
 <body>
-  <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Do treści / Skip to content</a>
-  <header class="top" id="top"></header>
-  <p id="net" class="netbar" role="status" hidden></p>
-  <main id="main" tabindex="-1"><noscript>CappyVerSus Technik Programista potrzebuje JavaScriptu. / CappyVerSus Technik Programista needs JavaScript.</noscript></main>
-  <footer id="foot" class="foot"></footer>
-  <dialog id="dlg" class="dlg"></dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <div id="live" class="sr" role="status" aria-live="polite"></div>
-  <script src="../js/quiz/sections.js"></script>
-  <script src="../js/gra.js"></script>
-  <script src="../js/qtext.js"></script>
-  <script src="../js/questions.js"></script>
-  <script src="../js/engine.js"></script>
-  <script src="../js/modes.js"></script>
-  <script src="../js/kapi.js"></script>
-  <script src="../js/ui.js"></script>
-  <script src="../js/figures.js"></script>
-  <script src="../js/qview.js"></script>
-  <script src="../js/stage.js"></script>
-  <script src="../js/season.js"></script>
-  <script src="../js/store.js"></script>
-  <script src="../js/kapi-room.js"></script>
-  <script src="../js/phone.js"></script>
-  <script>KV.phone.start();</script>
+  <main>
+    <img src="../icon.svg" alt="">
+    <h1>Dołączanie ma nowy adres</h1>
+    <p>Zawód technik programista jest teraz częścią CappyVerSus. Postępy i własne pytania przechodzą same.</p>
+    <p lang="en">The programming course is now part of CappyVerSus. Your progress moves with you.</p>
+    <p><a id="dalej" href="../../CappyVerSus/gracz/?gra=technik">Otwórz CappyVerSus / Open CappyVerSus</a></p>
+    <p><small>© 2026 <a href="https://cappysoft.pl/" target="_blank" rel="noopener">CappySoft.pl</a></small></p>
+  </main>
 </body>
 </html>

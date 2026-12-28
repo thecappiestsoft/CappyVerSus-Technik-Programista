@@ -1,5 +1,7 @@
 # CappyVerSus Technik Programista
 
+> **Gra jest teraz częścią [CappyVerSus](https://app.cappysoft.pl/CappyVerSus/?zawod=programista).** Strona `index.html` i `gracz/` w tym repozytorium tylko przenoszą pod nowy adres, razem z kodem pokoju. Postępy przechodzą same przy pierwszym otwarciu. Kod w `js/` i `content/` oraz pliki w `dist/` to ostatnia osobna wersja, zachowana dla porównania.
+
 🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyVerSus Technik Programista na CappySoft.pl](https://cappysoft.pl/2026/12/22/cappyversus-technik-programista/)
 
 **Kapibary w goglach grają o gorące źródło, a po drodze powtarzają materiał z INF.03 i INF.04.** Pojedynki, król wzgórza, drużyny, wspólna walka z Wielkim Bugiem, turniej klasowy i spokojny trening. Jeden komputer, kilka osób przy jednym ekranie albo cała klasa z telefonami. Bez konta, instalowania i śledzenia, po polsku i angielsku.
